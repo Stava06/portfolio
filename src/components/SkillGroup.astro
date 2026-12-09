@@ -1,16 +1,36 @@
 ---
+import Icon, { type IconName } from './Icon.astro';
+import type { TimelineCategory } from '@/data/profile';
+
 interface Props {
   group: string;
   items: string[];
 }
 const { group, items } = Astro.props;
+
+// Visual style per group (colour reuses the category palette; falls back to the accent).
+const styles: Record<string, { icon: IconName; tone: TimelineCategory }> = {
+  Backend: { icon: 'server', tone: 'work' },
+  'AI / ML': { icon: 'sparkles', tone: 'education' },
+  Security: { icon: 'shield', tone: 'volunteering' },
+  'Frontend / Full Stack': { icon: 'layout', tone: 'military' },
+  'DevOps / Cloud': { icon: 'cloud', tone: 'sports' },
+};
+const style = styles[group] ?? { icon: 'server' as IconName, tone: 'work' as TimelineCategory };
 ---
 
-<div class="rounded-xl border border-line bg-surface p-5">
-  <h3 class="font-mono text-sm font-semibold text-accent">{group}</h3>
-  <ul class="mt-3 flex flex-wrap gap-2">
+<div data-cat={style.tone} class="card p-6">
+  <div class="flex items-center gap-3">
+    <span class="inline-flex size-10 items-center justify-center rounded-xl bg-(--cat)/15 text-(--cat) ring-1 ring-(--cat)/30">
+      <Icon name={style.icon} class="size-5" />
+    </span>
+    <h3 class="text-lg font-semibold">{group}</h3>
+  </div>
+  <ul class="mt-5 flex flex-wrap gap-2">
     {items.map((s) => (
-      <li class="rounded-md border border-line px-2.5 py-1 font-mono text-xs text-fg">{s}</li>
+      <li class="rounded-md border border-line bg-bg/60 px-2.5 py-1 font-mono text-xs text-fg">
+        {s}
+      </li>
     ))}
   </ul>
 </div>

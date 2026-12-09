@@ -9,48 +9,48 @@ interface Props {
 const { item } = Astro.props;
 const cat = categories[item.category];
 const isLeft = item.side === 'left';
+const ongoing = item.end === 'Present';
 ---
 
-<article
-  data-cat={item.category}
-  class:list={[
-    'reveal relative rounded-xl border border-line bg-surface p-5 shadow-[inset_3px_0_0_var(--cat)]',
-    isLeft && 'md:shadow-[inset_-3px_0_0_var(--cat)]',
-  ]}
->
-  <!-- connector + dot to the spine: mobile always on the left; desktop on the side facing the spine -->
+<article data-cat={item.category} class="reveal card overflow-visible p-6">
+  <!-- connector + node on the spine. Mobile: spine is on the left. Desktop: on the side facing the centre. -->
   <span
     aria-hidden="true"
     class:list={[
-      'absolute top-6 h-px w-3 bg-(--cat) -left-3',
-      isLeft ? 'md:left-full md:w-10' : 'md:-left-10 md:w-10',
+      'absolute top-8 -left-7 h-0.5 w-7 bg-(--cat)/60',
+      isLeft ? 'md:left-full md:w-12' : 'md:-left-12 md:w-12',
     ]}
   ></span>
   <span
     aria-hidden="true"
     class:list={[
-      'absolute top-6 size-3 -translate-y-1/2 rounded-full border-2 border-bg bg-(--cat) -left-[1.125rem]',
-      isLeft ? 'md:left-[calc(100%+2.125rem)]' : 'md:-left-[2.875rem]',
+      'absolute top-8 -left-[2.25rem] size-4 -translate-y-1/2 rounded-full border-[3px] border-bg bg-(--cat) shadow-[0_0_0_3px_var(--c-glow)]',
+      isLeft ? 'md:left-[calc(100%+2.5rem)]' : 'md:-left-[3.5rem]',
     ]}
   ></span>
 
-  <div class="flex items-start justify-between gap-3">
-    <p class="inline-flex items-center gap-1.5 font-mono text-xs text-(--cat)">
-      <Icon name={item.category} class="size-4" />
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <p class="inline-flex items-center gap-1.5 rounded-full bg-(--cat)/12 px-2.5 py-1 font-mono text-xs text-(--cat)">
+      <Icon name={item.category} class="size-3.5" />
       {cat.label}
     </p>
-    <p class="shrink-0 font-mono text-xs text-muted">{formatRange(item)}</p>
+    <p class="font-mono text-xs text-muted">
+      {formatRange(item)}
+      {ongoing && (
+        <span class="ml-1 rounded-full border border-accent/40 px-1.5 py-0.5 text-accent">now</span>
+      )}
+    </p>
   </div>
 
-  <h3 class="mt-2 text-base leading-snug font-semibold">{item.title}</h3>
-  <p class="mt-0.5 text-sm text-muted">
+  <h3 class="mt-4 text-lg leading-snug font-semibold sm:text-xl">{item.title}</h3>
+  <p class="mt-1 text-sm font-medium text-(--cat)">
     {item.org}
-    {item.location && <> · {item.location}</>}
+    {item.location && <span class="text-muted"> · {item.location}</span>}
   </p>
 
   {item.confidential ? (
-    <p class="mt-3 inline-flex items-center gap-1.5 rounded-md border border-line px-2 py-1 font-mono text-xs text-muted">
-      <Icon name="lock" class="size-3.5" />
+    <p class="mt-4 inline-flex items-center gap-2 rounded-lg border border-dashed border-line px-3 py-2 font-mono text-xs text-muted">
+      <Icon name="lock" class="size-4" />
       Details classified
     </p>
   ) : (
@@ -59,13 +59,10 @@ const isLeft = item.side === 'left';
         <p class="mt-3 text-sm leading-relaxed text-muted">{item.description}</p>
       )}
       {item.highlights && item.highlights.length > 0 && (
-        <ul class="mt-3 space-y-1.5 text-sm leading-relaxed text-muted">
+        <ul class="mt-3 space-y-2 text-sm leading-relaxed text-muted">
           {item.highlights.map((h) => (
-            <li class="flex gap-2">
-              <span
-                aria-hidden="true"
-                class="mt-[0.55em] size-1 shrink-0 rounded-full bg-(--cat)"
-              />
+            <li class="flex gap-2.5">
+              <span aria-hidden="true" class="mt-[0.5em] size-1.5 shrink-0 rotate-45 bg-(--cat)" />
               <span>{h}</span>
             </li>
           ))}

@@ -8,11 +8,14 @@ const { id, label, title } = Astro.props;
 ---
 
 <section id={id} aria-labelledby={`${id}-title`} class="reveal py-16 sm:py-24">
-  <p class="font-mono text-sm text-accent">{label}</p>
-  <h2 id={`${id}-title`} class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+  <div class="flex items-center gap-4">
+    <p class="font-mono text-sm text-accent">{label}</p>
+    <span class="h-px flex-1 bg-gradient-to-r from-line to-transparent" aria-hidden="true"></span>
+  </div>
+  <h2 id={`${id}-title`} class="mt-3 text-3xl font-bold tracking-tight sm:text-5xl">
     {title}
   </h2>
-  <div class="mt-8">
+  <div class="mt-10">
     <slot />
   </div>
 </section>
