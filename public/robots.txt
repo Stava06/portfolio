@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO(owner): update the domain once the site is deployed.
+Sitemap: https://stav-avraham.vercel.app/sitemap-index.xml
