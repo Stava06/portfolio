@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build, lint, type-check, audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run check
+      - run: npm run build
+      - name: npm audit (fail on high/critical)
+        run: npm audit --audit-level=high
+      - name: No inline scripts/styles in output (keeps the strict CSP valid)
+        run: |
+          if grep -rEl '<script>|<script type="module">|<style|style="' dist --include=*.html; then
+            echo "Inline script/style found — this would be blocked by the CSP in vercel.json"; exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 3
+
+  links:
+    name: Link check
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Check links in the built site
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # LinkedIn blocks bots (999), so it is excluded; everything else must resolve.
+          args: >-
+            --root-dir ${{ github.workspace }}/dist
+            --exclude linkedin.com
+            --no-progress
+            'dist/**/*.html'
+          fail: true
+
+  lighthouse:
+    name: Lighthouse (mobile)
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true
