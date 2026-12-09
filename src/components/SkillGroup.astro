@@ -1,0 +1,16 @@
+---
+interface Props {
+  group: string;
+  items: string[];
+}
+const { group, items } = Astro.props;
+---
+
+<div class="rounded-xl border border-line bg-surface p-5">
+  <h3 class="font-mono text-sm font-semibold text-accent">{group}</h3>
+  <ul class="mt-3 flex flex-wrap gap-2">
+    {items.map((s) => (
+      <li class="rounded-md border border-line px-2.5 py-1 font-mono text-xs text-fg">{s}</li>
+    ))}
+  </ul>
+</div>

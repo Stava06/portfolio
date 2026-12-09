@@ -1,0 +1,81 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const { title, summary, stack, roles, github, live, writeup, image, imageAlt } = project.data;
+const hasBody = Boolean(project.body?.trim());
+---
+
+<article class="reveal flex flex-col rounded-xl border border-line bg-surface p-5 transition-colors hover:border-accent/60">
+  {image && (
+    <img
+      src={image}
+      alt={imageAlt ?? ''}
+      loading="lazy"
+      decoding="async"
+      class="mb-4 aspect-video w-full rounded-lg border border-line object-cover"
+    />
+  )}
+  {roles.length > 0 && <p class="font-mono text-xs text-accent">{roles.join(' · ')}</p>}
+  <h3 class="mt-1 text-lg font-semibold">
+    {hasBody ? (
+      <a href={`/projects/${project.id}/`} class="hover:text-accent">
+        {title}
+      </a>
+    ) : (
+      title
+    )}
+  </h3>
+  <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{summary}</p>
+  {stack.length > 0 && (
+    <ul class="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-muted">
+      {stack.map((s) => (
+        <li>{s}</li>
+      ))}
+    </ul>
+  )}
+  <div class="mt-4 flex flex-wrap gap-4 text-sm">
+    {hasBody && (
+      <a href={`/projects/${project.id}/`} class="text-accent hover:underline">
+        Case study
+      </a>
+    )}
+    {github && (
+      <a
+        href={github}
+        rel="noopener noreferrer"
+        target="_blank"
+        class="inline-flex items-center gap-1 text-muted hover:text-accent"
+      >
+        <Icon name="github" class="size-4" /> Code
+        <span class="sr-only"> for {title} (opens in a new tab)</span>
+      </a>
+    )}
+    {live && (
+      <a
+        href={live}
+        rel="noopener noreferrer"
+        target="_blank"
+        class="inline-flex items-center gap-1 text-muted hover:text-accent"
+      >
+        <Icon name="external" class="size-4" /> Live
+        <span class="sr-only"> demo of {title} (opens in a new tab)</span>
+      </a>
+    )}
+    {writeup && (
+      <a
+        href={writeup}
+        rel="noopener noreferrer"
+        target="_blank"
+        class="inline-flex items-center gap-1 text-muted hover:text-accent"
+      >
+        <Icon name="external" class="size-4" /> Write-up
+        <span class="sr-only"> for {title} (opens in a new tab)</span>
+      </a>
+    )}
+  </div>
+</article>

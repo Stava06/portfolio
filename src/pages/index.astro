@@ -1,0 +1,137 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Nav from '@/components/Nav.astro';
+import Hero from '@/components/Hero.astro';
+import Section from '@/components/Section.astro';
+import SkillGroup from '@/components/SkillGroup.astro';
+import Timeline from '@/components/Timeline.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import Contact from '@/components/Contact.astro';
+import Footer from '@/components/Footer.astro';
+import { profile } from '@/data/profile';
+
+const visible = ({ data }: { data: { draft: boolean } }) => import.meta.env.DEV || !data.draft;
+const projects = (await getCollection('projects', visible)).sort(
+  (a, b) =>
+    Number(b.data.featured) - Number(a.data.featured) ||
+    b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const posts = (await getCollection('posts', visible)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const certifications = profile.certifications;
+
+// Sections that have no content are not rendered at all (and drop out of the nav).
+const sections = [
+  { id: 'about', label: 'About', show: profile.about.length > 0 },
+  { id: 'skills', label: 'Skills', show: profile.skills.length > 0 },
+  { id: 'journey', label: 'Journey', show: profile.timeline.length > 0 },
+  { id: 'projects', label: 'Projects', show: projects.length > 0 },
+  { id: 'writing', label: 'Writing', show: posts.length > 0 },
+  { id: 'certifications', label: 'Certs', show: certifications.length > 0 },
+  { id: 'contact', label: 'Contact', show: true },
+].filter((s) => s.show);
+const num = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).padStart(2, '0');
+const has = (id: string) => sections.some((s) => s.id === id);
+const fmtDate = (d: Date) =>
+  d.toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric' });
+---
+
+<BaseLayout>
+  <Nav links={sections.map((s) => ({ href: `/#${s.id}`, label: s.label }))} />
+  <main id="main" class="mx-auto max-w-5xl px-5 sm:px-8">
+    <Hero />
+
+    {has('about') && (
+      <Section id="about" label={`${num('about')}. about`} title="About me">
+        <div class="max-w-2xl space-y-4 text-base leading-relaxed text-muted sm:text-lg">
+          {profile.about.map((p) => (
+            <p>{p}</p>
+          ))}
+        </div>
+      </Section>
+    )}
+
+    {has('skills') && (
+      <Section id="skills" label={`${num('skills')}. skills`} title="Skills by role">
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {profile.skills.map((g) => (
+            <SkillGroup group={g.group} items={g.items} />
+          ))}
+        </div>
+      </Section>
+    )}
+
+    {has('journey') && (
+      <Section id="journey" label={`${num('journey')}. journey`} title="Work, service & education">
+        <Timeline items={profile.timeline} />
+      </Section>
+    )}
+
+    {has('projects') && (
+      <Section id="projects" label={`${num('projects')}. projects`} title="Things I've built">
+        <div class="grid gap-4 sm:grid-cols-2">
+          {projects.map((p) => (
+            <ProjectCard project={p} />
+          ))}
+        </div>
+      </Section>
+    )}
+
+    {has('writing') && (
+      <Section id="writing" label={`${num('writing')}. writing`} title="Notes & write-ups">
+        <ul class="divide-y divide-line border-y border-line">
+          {posts.map((p) => (
+            <li class="py-4">
+              <a href={`/writing/${p.id}/`} class="group block">
+                <p class="font-mono text-xs text-muted">
+                  <time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time>
+                </p>
+                <h3 class="mt-1 font-semibold group-hover:text-accent">{p.data.title}</h3>
+                <p class="mt-1 text-sm text-muted">{p.data.summary}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    )}
+
+    {has('certifications') && (
+      <Section
+        id="certifications"
+        label={`${num('certifications')}. certifications`}
+        title="Certifications"
+      >
+        <ul class="grid gap-3 sm:grid-cols-2">
+          {certifications.map((c) => (
+            <li class="rounded-xl border border-line bg-surface p-4">
+              <p class="font-semibold">
+                {c.url ? (
+                  <a
+                    href={c.url}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    class="hover:text-accent"
+                  >
+                    {c.name}
+                  </a>
+                ) : (
+                  c.name
+                )}
+              </p>
+              <p class="text-sm text-muted">
+                {c.issuer} · {c.year}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    )}
+
+    <Section id="contact" label={`${num('contact')}. contact`} title="Get in touch">
+      <Contact />
+    </Section>
+  </main>
+  <Footer />
+</BaseLayout>

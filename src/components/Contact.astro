@@ -1,0 +1,38 @@
+---
+import Icon from './Icon.astro';
+import EmailLink from './EmailLink.astro';
+import { profile } from '@/data/profile';
+const { links } = profile;
+const linkClass =
+  'flex items-center gap-3 rounded-xl border border-line bg-surface p-4 transition-colors hover:border-accent hover:text-accent';
+---
+
+<p class="max-w-xl text-muted">
+  I'm open to Backend, AI, Security and Full Stack roles. Email is the fastest way to reach me.
+</p>
+<ul class="mt-8 grid gap-3 sm:grid-cols-2">
+  <li>
+    <EmailLink email={links.email} class={linkClass} showAddress>
+      <Icon name="mail" class="size-5 shrink-0 text-accent" />
+      <span class="sr-only">Email: </span>
+    </EmailLink>
+  </li>
+  <li>
+    <a href={links.linkedin} rel="noopener noreferrer me" target="_blank" class={linkClass}>
+      <Icon name="linkedin" class="size-5 shrink-0 text-accent" />
+      LinkedIn<span class="sr-only"> (opens in a new tab)</span>
+    </a>
+  </li>
+  <li>
+    <a href={links.github} rel="noopener noreferrer me" target="_blank" class={linkClass}>
+      <Icon name="github" class="size-5 shrink-0 text-accent" />
+      GitHub<span class="sr-only"> (opens in a new tab)</span>
+    </a>
+  </li>
+  <li>
+    <a href={links.cv} download="Stav-Avraham-CV.pdf" class={linkClass}>
+      <Icon name="download" class="size-5 shrink-0 text-accent" />
+      Download CV (PDF)
+    </a>
+  </li>
+</ul>

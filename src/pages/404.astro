@@ -1,0 +1,38 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Nav from '@/components/Nav.astro';
+import Footer from '@/components/Footer.astro';
+---
+
+<BaseLayout title="404 · Page not found" description="This page does not exist." noindex>
+  <Nav
+    links={[
+      { href: '/#journey', label: 'Journey' },
+      { href: '/#contact', label: 'Contact' },
+    ]}
+  />
+  <main id="main" class="mx-auto flex min-h-[70dvh] max-w-3xl flex-col justify-center px-5 sm:px-8">
+    <p class="font-mono text-sm text-accent">HTTP 404</p>
+    <h1 class="mt-2 text-4xl font-bold tracking-tight">Nothing to see here.</h1>
+    <p class="mt-4 font-mono text-sm text-muted">
+      <span class="text-accent">$</span> curl {Astro.url.pathname}
+      <br />
+      <span class="text-muted">→ resource not found</span>
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        href="/"
+        class="rounded-md bg-accent px-5 py-3 font-medium text-accent-contrast hover:opacity-90"
+      >
+        Back to home
+      </a>
+      <a
+        href="/cv.pdf"
+        class="rounded-md border border-line px-5 py-3 font-medium hover:border-accent hover:text-accent"
+      >
+        Download CV
+      </a>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

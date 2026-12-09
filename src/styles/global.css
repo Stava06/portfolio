@@ -1,0 +1,191 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light theme tokens (dark overrides below). All pairs checked for WCAG AA. */
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --border: #e4e4e7;
+  --fg: #18181b;
+  --muted: #52525b;
+  --accent: #0f766e;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgb(15 118 110 / 0.1);
+
+  --cat-work: #1d4ed8;
+  --cat-military: #4d7c0f;
+  --cat-education: #7e22ce;
+  --cat-volunteering: #be123c;
+  --cat-sports: #b45309;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #09090b;
+  --surface: #111114;
+  --border: #27272a;
+  --fg: #f4f4f5;
+  --muted: #a1a1aa;
+  --accent: #2dd4bf;
+  --accent-contrast: #042f2e;
+  --accent-soft: rgb(45 212 191 / 0.12);
+
+  --cat-work: #60a5fa;
+  --cat-military: #a3e635;
+  --cat-education: #c084fc;
+  --cat-volunteering: #fb7185;
+  --cat-sports: #fbbf24;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-accent-soft: var(--accent-soft);
+  --color-cat-work: var(--cat-work);
+  --color-cat-military: var(--cat-military);
+  --color-cat-education: var(--cat-education);
+  --color-cat-volunteering: var(--cat-volunteering);
+  --color-cat-sports: var(--cat-sports);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-contrast);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Scroll reveal. Only active when JS has run (html.js), so content is never hidden without JS. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+  }
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Category colour helpers, used by the timeline (driven by data attributes, no inline styles → strict CSP). */
+[data-cat='work'] {
+  --cat: var(--cat-work);
+}
+[data-cat='military'] {
+  --cat: var(--cat-military);
+}
+[data-cat='education'] {
+  --cat: var(--cat-education);
+}
+[data-cat='volunteering'] {
+  --cat: var(--cat-volunteering);
+}
+[data-cat='sports'] {
+  --cat: var(--cat-sports);
+}
+
+/* Duration bar lanes on the timeline spine. */
+[data-lane='0'] {
+  --lane: 0;
+}
+[data-lane='1'] {
+  --lane: 1;
+}
+[data-lane='2'] {
+  --lane: 2;
+}
+[data-lane='3'] {
+  --lane: 3;
+}
+[data-lane='4'] {
+  --lane: 4;
+}
+[data-lane='5'] {
+  --lane: 5;
+}
+[data-lane='6'] {
+  --lane: 6;
+}
+[data-lane='7'] {
+  --lane: 7;
+}
+
+/* Long-form Markdown (project case studies, posts). */
+.prose-content {
+  @apply leading-relaxed text-muted;
+}
+.prose-content > * + * {
+  @apply mt-5;
+}
+.prose-content h2 {
+  @apply mt-12 text-2xl font-bold text-fg;
+}
+.prose-content h3 {
+  @apply mt-8 text-lg font-semibold text-fg;
+}
+.prose-content a {
+  @apply text-accent underline underline-offset-4;
+}
+.prose-content strong {
+  @apply text-fg;
+}
+.prose-content ul {
+  @apply list-disc space-y-2 pl-6;
+}
+.prose-content ol {
+  @apply list-decimal space-y-2 pl-6;
+}
+.prose-content code {
+  @apply rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-fg;
+}
+.prose-content pre {
+  @apply overflow-x-auto rounded-lg border border-line bg-surface p-4 text-sm;
+}
+.prose-content pre code {
+  @apply bg-transparent p-0;
+}
+.prose-content blockquote {
+  @apply border-l-2 border-accent pl-4 italic;
+}
+.prose-content img {
+  @apply rounded-lg border border-line;
+}

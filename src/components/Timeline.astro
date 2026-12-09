@@ -1,0 +1,95 @@
+---
+import Icon from './Icon.astro';
+import TimelineItem from './TimelineItem.astro';
+import { layoutTimeline } from '@/lib/timeline';
+import { categories } from '@/lib/categories';
+import type { TimelineItem as Item, TimelineCategory } from '@/data/profile';
+
+interface Props {
+  items: Item[];
+}
+const { items } = Astro.props;
+const { rows } = layoutTimeline(items);
+const usedCategories = (Object.keys(categories) as TimelineCategory[]).filter((c) =>
+  items.some((i) => i.category === c),
+);
+---
+
+<div>
+  <ul class="flex flex-wrap gap-x-5 gap-y-2" aria-label="Legend">
+    {usedCategories.map((c) => (
+      <li data-cat={c} class="inline-flex items-center gap-1.5 font-mono text-xs text-(--cat)">
+        <Icon name={c} class="size-4" />
+        {categories[c].label}
+      </li>
+    ))}
+  </ul>
+  <p class="mt-2 text-xs text-muted">
+    Newest first. Coloured bars along the line show how long each event ran, so overlapping periods
+    are visible at a glance.
+  </p>
+
+  <div class="mt-8">
+    {rows.map((row) => {
+      const hasLeft = row.left.length > 0;
+      const hasRight = row.right.length > 0;
+      const empty = !hasLeft && !hasRight;
+      return (
+        <div class="grid grid-cols-[3rem_1fr] md:grid-cols-[1fr_5rem_1fr]">
+          {/* spine column: line, year marker and duration-bar segments */}
+          <div
+            aria-hidden={empty ? 'true' : undefined}
+            class:list={[
+              'relative col-start-1 row-span-2 row-start-1 [--spine:2.25rem] md:col-start-2 md:row-span-1 md:[--spine:2.5rem]',
+              empty ? 'min-h-10' : 'min-h-24',
+            ]}
+          >
+            <span class="absolute inset-y-0 left-(--spine) w-px bg-line" aria-hidden="true" />
+            {row.active.map((a) => (
+              <span
+                aria-hidden="true"
+                data-cat={a.category}
+                data-lane={a.lane}
+                class:list={[
+                  'absolute inset-y-0 left-[calc(var(--spine)-8px-var(--lane)*6px)] w-[3px] bg-(--cat) opacity-70 md:left-[calc(var(--spine)+5px+var(--lane)*6px)]',
+                  a.isTop && 'top-3 rounded-t-full',
+                  a.isBottom && 'bottom-3 rounded-b-full',
+                ]}
+              />
+            ))}
+            <span
+              class:list={[
+                'absolute top-0 left-(--spine) -translate-x-1/2 rounded-full border px-1.5 py-0.5 font-mono text-[0.7rem] leading-none',
+                empty
+                  ? 'border-transparent bg-bg text-muted'
+                  : 'border-line bg-surface font-semibold text-fg',
+              ]}
+            >
+              {row.year}
+            </span>
+          </div>
+
+          {hasLeft && (
+            <div class="col-start-2 row-start-1 flex flex-col gap-4 pt-8 pb-4 md:col-start-1">
+              {row.left.map((item) => (
+                <TimelineItem item={item} />
+              ))}
+            </div>
+          )}
+          {hasRight && (
+            <div
+              class:list={[
+                'col-start-2 flex flex-col gap-4 pb-4 md:col-start-3 md:row-start-1 md:pt-8',
+                hasLeft ? 'row-start-2 pt-0' : 'row-start-1 pt-8',
+              ]}
+            >
+              {row.right.map((item) => (
+                <TimelineItem item={item} />
+              ))}
+            </div>
+          )}
+        </div>
+      );
+    })}
+  </div>
+</div>

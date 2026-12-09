@@ -1,0 +1,47 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection(
+    'projects',
+    ({ data, body }) => !data.draft && Boolean(body?.trim()),
+  );
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, summary, stack, roles, github, live } = project.data;
+---
+
+<ArticleLayout
+  title={title}
+  description={summary}
+  eyebrow={roles.join(' · ')}
+  backHref="/#projects"
+  backLabel="All projects"
+>
+  <div
+    slot="meta"
+    class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-muted"
+  >
+    {stack.length > 0 && <span>{stack.join(' · ')}</span>}
+    {github && (
+      <a
+        href={github}
+        rel="noopener noreferrer"
+        target="_blank"
+        class="text-accent hover:underline"
+      >
+        GitHub
+      </a>
+    )}
+    {live && (
+      <a href={live} rel="noopener noreferrer" target="_blank" class="text-accent hover:underline">
+        Live
+      </a>
+    )}
+  </div>
+  <Content />
+</ArticleLayout>

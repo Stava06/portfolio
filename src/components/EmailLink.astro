@@ -1,0 +1,18 @@
+---
+// Lightly obfuscated mailto link: the address is stored reversed in data attributes and assembled by JS.
+// Without JS a human-readable "name [at] domain" fallback is shown.
+interface Props {
+  email: string;
+  class?: string;
+  showAddress?: boolean;
+}
+const { email, class: className, showAddress = false } = Astro.props;
+const [user = '', domain = ''] = email.split('@');
+const rev = (s: string) => s.split('').reverse().join('');
+const fallback = `${user} [at] ${domain.replace(/\./g, ' [dot] ')}`;
+---
+
+<a href="#contact" data-u={rev(user)} data-d={rev(domain)} class={className}>
+  <slot />
+  {showAddress && <span data-email-text>{fallback}</span>}
+</a>

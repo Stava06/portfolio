@@ -1,0 +1,23 @@
+---
+// /cv → /cv.pdf. On Vercel the redirect in vercel.json answers first (HTTP 308);
+// this page is the fallback for `npm run preview` and other static hosts.
+import { profile } from '@/data/profile';
+const target = profile.links.cv;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+    <title>CV · {profile.name}</title>
+  </head>
+  <body>
+    <p>
+      Redirecting to <a href={target}>the CV (PDF)</a>…
+    </p>
+  </body>
+</html>
