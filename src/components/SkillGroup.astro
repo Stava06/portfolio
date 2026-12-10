@@ -1,36 +1,27 @@
 ---
-import Icon, { type IconName } from './Icon.astro';
-import type { TimelineCategory } from '@/data/profile';
-
 interface Props {
   group: string;
   items: string[];
+  index: number;
 }
-const { group, items } = Astro.props;
-
-// Visual style per group (colour reuses the category palette; falls back to the accent).
-const styles: Record<string, { icon: IconName; tone: TimelineCategory }> = {
-  Backend: { icon: 'server', tone: 'work' },
-  'AI / ML': { icon: 'sparkles', tone: 'education' },
-  Security: { icon: 'shield', tone: 'volunteering' },
-  'Frontend / Full Stack': { icon: 'layout', tone: 'military' },
-  'DevOps / Cloud': { icon: 'cloud', tone: 'sports' },
-};
-const style = styles[group] ?? { icon: 'server' as IconName, tone: 'work' as TimelineCategory };
+const { group, items, index } = Astro.props;
 ---
 
-<div data-cat={style.tone} class="card p-6">
-  <div class="flex items-center gap-3">
-    <span class="inline-flex size-10 items-center justify-center rounded-xl bg-(--cat)/15 text-(--cat) ring-1 ring-(--cat)/30">
-      <Icon name={style.icon} class="size-5" />
-    </span>
-    <h3 class="text-lg font-semibold">{group}</h3>
-  </div>
-  <ul class="mt-5 flex flex-wrap gap-2">
-    {items.map((s) => (
-      <li class="rounded-md border border-line bg-bg/60 px-2.5 py-1 font-mono text-xs text-fg">
+<li class="group grid gap-3 border-b-2 border-line py-5 transition-colors hover:bg-accent hover:text-accent-contrast sm:grid-cols-[13rem_1fr] sm:gap-6 sm:px-3">
+  <h3 class="flex items-baseline gap-3 font-display text-xl font-extrabold tracking-tight uppercase">
+    <span class="font-mono text-xs font-bold">{String(index + 1).padStart(2, '0')}</span>
+    {group}
+  </h3>
+  <ul class="flex flex-wrap gap-x-2 gap-y-1 text-base leading-relaxed">
+    {items.map((s, i) => (
+      <li>
         {s}
+        {i < items.length - 1 && (
+          <span aria-hidden="true" class="ml-2 text-muted group-hover:text-accent-contrast">
+            /
+          </span>
+        )}
       </li>
     ))}
   </ul>
-</div>
+</li>

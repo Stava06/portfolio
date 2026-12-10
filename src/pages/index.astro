@@ -21,13 +21,6 @@ const posts = (await getCollection('posts', visible)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
 const certifications = profile.certifications;
-// Short facts for the About sidebar, all taken from the CV / profile data.
-const quickFacts = [
-  { label: 'Most recently', value: 'Software Engineer · Upwind Security' },
-  { label: 'Education', value: 'B.Sc. Software Engineering · Braude, 2026' },
-  { label: 'Service', value: 'IDF Captain (reserves)' },
-  { label: 'Looking for', value: profile.targetRoles.join(' · ') },
-];
 
 // Sections that have no content are not rendered at all (and drop out of the nav).
 const sections = [
@@ -46,70 +39,59 @@ const fmtDate = (d: Date) =>
 ---
 
 <BaseLayout>
-  <div
-    aria-hidden="true"
-    class="hero-backdrop pointer-events-none absolute inset-x-0 top-0 -z-10 h-[46rem]"
-  ></div>
   <Nav links={sections.map((s) => ({ href: `/#${s.id}`, label: s.label }))} />
-  <main id="main" class="mx-auto max-w-5xl px-5 sm:px-8">
+  <main id="main" class="mx-auto max-w-7xl px-5 sm:px-8">
     <Hero />
 
     {has('about') && (
-      <Section id="about" label={`${num('about')}. about`} title="About me">
-        <div class="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
-          <div class="space-y-4 text-base leading-relaxed text-muted sm:text-lg">
-            {profile.about.map((p, i) => (
-              <p class:list={[i === 0 && 'text-fg']}>{p}</p>
-            ))}
-          </div>
-          <dl class="card grid content-start gap-5 p-6">
-            {quickFacts.map((f) => (
-              <div>
-                <dt class="font-mono text-xs tracking-wider text-accent uppercase">{f.label}</dt>
-                <dd class="mt-1 text-fg">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </Section>
-    )}
-
-    {has('skills') && (
-      <Section id="skills" label={`${num('skills')}. skills`} title="Skills by role">
-        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {profile.skills.map((g) => (
-            <SkillGroup group={g.group} items={g.items} />
+      <Section id="about" num={num('about')} title="About">
+        <p class="font-display text-2xl leading-snug font-bold tracking-tight sm:text-3xl">
+          {profile.about[0]}
+        </p>
+        <div class="mt-8 grid gap-6 text-base leading-relaxed text-muted sm:grid-cols-2">
+          {profile.about.slice(1).map((p) => (
+            <p class="border-t-2 border-line pt-4">{p}</p>
           ))}
         </div>
       </Section>
     )}
 
+    {has('skills') && (
+      <Section id="skills" num={num('skills')} title="Skills">
+        <ul class="border-t-2 border-line">
+          {profile.skills.map((g, i) => (
+            <SkillGroup group={g.group} items={g.items} index={i} />
+          ))}
+        </ul>
+      </Section>
+    )}
+
     {has('journey') && (
-      <Section id="journey" label={`${num('journey')}. journey`} title="The journey so far">
+      <Section id="journey" num={num('journey')} title="Journey" wide>
         <Timeline items={profile.timeline} />
       </Section>
     )}
 
     {has('projects') && (
-      <Section id="projects" label={`${num('projects')}. projects`} title="Things I've built">
-        <div class="grid gap-4 sm:grid-cols-2">
-          {projects.map((p) => (
-            <ProjectCard project={p} />
+      <Section id="projects" num={num('projects')} title="Projects">
+        <div class:list={['grid gap-6', projects.length > 1 && 'lg:grid-cols-2']}>
+          {projects.map((p, i) => (
+            <ProjectCard project={p} index={i} />
           ))}
         </div>
       </Section>
     )}
 
     {has('writing') && (
-      <Section id="writing" label={`${num('writing')}. writing`} title="Notes & write-ups">
-        <ul class="divide-y divide-line border-y border-line">
+      <Section id="writing" num={num('writing')} title="Writing">
+        <ul class="divide-y-2 divide-line border-y-2 border-line">
           {posts.map((p) => (
             <li class="py-4">
               <a href={`/writing/${p.id}/`} class="group block">
                 <p class="font-mono text-xs text-muted">
                   <time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time>
                 </p>
-                <h3 class="mt-1 font-semibold group-hover:text-accent">{p.data.title}</h3>
+                <h3 class="mt-1 font-semibold group-hover:text-accent-ink">{p.data.title}</h3>
                 <p class="mt-1 text-sm text-muted">{p.data.summary}</p>
               </a>
             </li>
@@ -119,21 +101,17 @@ const fmtDate = (d: Date) =>
     )}
 
     {has('certifications') && (
-      <Section
-        id="certifications"
-        label={`${num('certifications')}. certifications`}
-        title="Certifications"
-      >
+      <Section id="certifications" num={num('certifications')} title="Certs">
         <ul class="grid gap-3 sm:grid-cols-2">
           {certifications.map((c) => (
-            <li class="rounded-xl border border-line bg-surface p-4">
+            <li class="border-2 border-line p-4">
               <p class="font-semibold">
                 {c.url ? (
                   <a
                     href={c.url}
                     rel="noopener noreferrer"
                     target="_blank"
-                    class="hover:text-accent"
+                    class="hover:text-accent-ink"
                   >
                     {c.name}
                   </a>
@@ -150,7 +128,7 @@ const fmtDate = (d: Date) =>
       </Section>
     )}
 
-    <Section id="contact" label={`${num('contact')}. contact`} title="Get in touch">
+    <Section id="contact" num={num('contact')} title="Contact">
       <Contact />
     </Section>
   </main>

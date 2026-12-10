@@ -4,75 +4,66 @@ import Icon from './Icon.astro';
 
 interface Props {
   project: CollectionEntry<'projects'>;
+  index: number;
 }
-const { project } = Astro.props;
+const { project, index } = Astro.props;
 const { title, summary, stack, roles, github, live, writeup, image, imageAlt } = project.data;
 const hasBody = Boolean(project.body?.trim());
+const link =
+  'inline-flex items-center gap-2 border-2 border-line px-3 py-2 font-mono text-xs font-bold tracking-widest uppercase transition-colors hover:bg-fg hover:text-bg';
 ---
 
-<article class="reveal flex flex-col rounded-xl border border-line bg-surface p-5 transition-colors hover:border-accent/60">
+<article class="card flex flex-col p-6">
   {image && (
     <img
       src={image}
       alt={imageAlt ?? ''}
       loading="lazy"
       decoding="async"
-      class="mb-4 aspect-video w-full rounded-lg border border-line object-cover"
+      class="mb-5 aspect-video w-full border-2 border-line object-cover"
     />
   )}
-  {roles.length > 0 && <p class="font-mono text-xs text-accent">{roles.join(' · ')}</p>}
-  <h3 class="mt-1 text-lg font-semibold">
+  <div class="flex items-center justify-between gap-3 font-mono text-xs font-bold tracking-widest uppercase">
+    <span class="text-accent-ink">{String(index + 1).padStart(2, '0')}</span>
+    {roles.length > 0 && <span>{roles.join(' / ')}</span>}
+  </div>
+  <h3 class="mt-6 font-display text-3xl font-black tracking-tight uppercase">
     {hasBody ? (
-      <a href={`/projects/${project.id}/`} class="hover:text-accent">
+      <a href={`/projects/${project.id}/`} class="hover:text-accent-ink">
         {title}
       </a>
     ) : (
       title
     )}
   </h3>
-  <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{summary}</p>
+  <p class="mt-3 flex-1 leading-relaxed text-muted">{summary}</p>
   {stack.length > 0 && (
-    <ul class="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-muted">
+    <ul class="mt-5 flex flex-wrap gap-2 font-mono text-xs">
       {stack.map((s) => (
-        <li>{s}</li>
+        <li class="bg-fg px-2 py-1 text-bg">{s}</li>
       ))}
     </ul>
   )}
-  <div class="mt-4 flex flex-wrap gap-4 text-sm">
+  <div class="mt-6 flex flex-wrap gap-2">
     {hasBody && (
-      <a href={`/projects/${project.id}/`} class="text-accent hover:underline">
+      <a href={`/projects/${project.id}/`} class={link}>
         Case study
       </a>
     )}
     {github && (
-      <a
-        href={github}
-        rel="noopener noreferrer"
-        target="_blank"
-        class="inline-flex items-center gap-1 text-muted hover:text-accent"
-      >
+      <a href={github} rel="noopener noreferrer" target="_blank" class={link}>
         <Icon name="github" class="size-4" /> Code
         <span class="sr-only"> for {title} (opens in a new tab)</span>
       </a>
     )}
     {live && (
-      <a
-        href={live}
-        rel="noopener noreferrer"
-        target="_blank"
-        class="inline-flex items-center gap-1 text-muted hover:text-accent"
-      >
+      <a href={live} rel="noopener noreferrer" target="_blank" class={link}>
         <Icon name="external" class="size-4" /> Live
         <span class="sr-only"> demo of {title} (opens in a new tab)</span>
       </a>
     )}
     {writeup && (
-      <a
-        href={writeup}
-        rel="noopener noreferrer"
-        target="_blank"
-        class="inline-flex items-center gap-1 text-muted hover:text-accent"
-      >
+      <a href={writeup} rel="noopener noreferrer" target="_blank" class={link}>
         <Icon name="external" class="size-4" /> Write-up
         <span class="sr-only"> for {title} (opens in a new tab)</span>
       </a>

@@ -1,55 +1,51 @@
 ---
 import Icon from './Icon.astro';
 import { profile } from '@/data/profile';
-const { name, headline, summary, location, targetRoles, links } = profile;
+const { name, headline, summary, location, links } = profile;
 const [first, ...rest] = name.split(' ');
+
+// Fact table under the name. Everything here comes from the CV / profile data.
+const facts = [
+  { k: 'Now', v: 'Software Engineer, Backend & Integrations', s: 'Upwind Security · CTO Office' },
+  { k: 'Before', v: 'Security Analyst', s: 'Upwind Security' },
+  { k: 'Education', v: 'B.Sc. Software Engineering', s: "Braude · Dean's List" },
+  { k: 'Stack', v: 'Java · TypeScript · Python', s: 'AWS · Terraform · LLM APIs' },
+];
 ---
 
-<section id="top" aria-labelledby="hero-name" class="relative pt-12 pb-20 sm:pt-24 sm:pb-28">
-  <div class="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
-    <div>
-      <p class="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1 font-mono text-xs text-muted">
-        <span class="relative flex size-2">
-          <span class="absolute inline-flex size-full rounded-full bg-accent opacity-60 motion-safe:animate-ping"></span>
-          <span class="relative inline-flex size-2 rounded-full bg-accent"></span>
-        </span>
-        Open to new roles
-      </p>
+<section id="top" aria-labelledby="hero-name" class="pt-8 pb-16 sm:pt-12 sm:pb-24">
+  <!-- meta strip -->
+  <div class="grid grid-cols-2 gap-y-2 border-b-2 border-line pb-3 font-mono text-[0.7rem] tracking-widest uppercase sm:grid-cols-3 sm:text-xs">
+    <p>Portfolio / {new Date().getFullYear()}</p>
+    <p class="text-right sm:text-left">{location}</p>
+    <p class="col-span-2 flex items-center gap-2 sm:col-span-1 sm:justify-end">
+      <span aria-hidden="true" class="size-2.5 bg-accent"></span>
+      Open to new roles
+    </p>
+  </div>
 
-      <h1 id="hero-name" class="mt-6 text-5xl leading-[0.95] font-bold tracking-tight sm:text-7xl">
-        {first}
-        <br class="hidden sm:block" />
-        <span class="text-gradient"> {rest.join(' ')}</span>
-      </h1>
-      <p class="mt-5 text-xl font-semibold text-fg sm:text-2xl">{headline}</p>
-      <p class="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">{summary}</p>
+  <h1 id="hero-name" class="display-xl mt-6 sm:mt-8">
+    <span class="block">{first}</span>
+    <span class="block">
+      {rest.join(' ')}
+      <span aria-hidden="true" class="text-accent">
+        .
+      </span>
+    </span>
+  </h1>
 
-      <ul class="mt-6 flex flex-wrap gap-2" aria-label="Open to roles">
-        {targetRoles.map((r) => (
-          <li class="rounded-full border border-accent/40 bg-accent-soft px-3 py-1 font-mono text-xs text-accent">
-            {r}
-          </li>
-        ))}
-      </ul>
-
-      <p class="mt-4 flex items-center gap-2 text-sm text-muted">
-        <Icon name="pin" class="size-4 shrink-0" />
-        {location}
-      </p>
-
-      <div class="mt-8 flex flex-wrap items-center gap-3">
-        <a
-          href={links.cv}
-          download="Stav-Avraham-CV.pdf"
-          class="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 font-semibold text-accent-contrast shadow-[0_8px_30px_-8px_var(--accent)] transition hover:brightness-110"
-        >
+  <div class="mt-10 grid gap-8 border-t-2 border-line pt-8 md:grid-cols-12 md:gap-10">
+    <p class="font-display text-3xl leading-[1.05] font-extrabold tracking-tight uppercase sm:text-4xl md:col-span-6 lg:text-5xl">
+      {headline}
+    </p>
+    <div class="md:col-span-6">
+      <p class="text-base leading-relaxed text-muted sm:text-lg">{summary}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={links.cv} download="Stav-Avraham-CV.pdf" class="btn btn-primary">
           <Icon name="download" class="size-4" />
           Download CV
         </a>
-        <a
-          href="#contact"
-          class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface/60 px-5 py-3 font-semibold transition-colors hover:border-accent hover:text-accent"
-        >
+        <a href="#contact" class="btn btn-ghost">
           <Icon name="mail" class="size-4" />
           Contact
         </a>
@@ -58,7 +54,7 @@ const [first, ...rest] = name.split(' ');
           rel="noopener noreferrer me"
           target="_blank"
           aria-label="GitHub (opens in a new tab)"
-          class="inline-flex size-12 items-center justify-center rounded-lg border border-line bg-surface/60 text-muted transition-colors hover:border-accent hover:text-accent"
+          class="btn btn-ghost px-4"
         >
           <Icon name="github" class="size-5" />
         </a>
@@ -67,35 +63,30 @@ const [first, ...rest] = name.split(' ');
           rel="noopener noreferrer me"
           target="_blank"
           aria-label="LinkedIn (opens in a new tab)"
-          class="inline-flex size-12 items-center justify-center rounded-lg border border-line bg-surface/60 text-muted transition-colors hover:border-accent hover:text-accent"
+          class="btn btn-ghost px-4"
         >
           <Icon name="linkedin" class="size-5" />
         </a>
       </div>
     </div>
-
-    <!-- Terminal card: decorative summary of facts already on the page -->
-    <div
-      aria-hidden="true"
-      class="hidden overflow-hidden rounded-2xl border border-line bg-surface/80 shadow-[0_30px_80px_-30px_var(--glow-2)] backdrop-blur md:block"
-    >
-      <div class="flex items-center gap-2 border-b border-line px-4 py-3">
-        <span class="size-3 rounded-full bg-[#ff5f57]"></span>
-        <span class="size-3 rounded-full bg-[#febc2e]"></span>
-        <span class="size-3 rounded-full bg-[#28c840]"></span>
-        <span class="ml-3 font-mono text-xs text-muted">~/stav — zsh</span>
-      </div>
-      <pre class="overflow-hidden p-5 font-mono text-[0.78rem] leading-6 text-muted"><span class="text-accent">➜</span> <span class="text-fg">cat</span> profile.json
-{"{"}
-  <span class="text-accent-2">"role"</span>: <span class="text-cat-sports">"Software Engineer"</span>,
-  <span class="text-accent-2">"cloud"</span>: <span class="text-cat-sports">"AWS · Terraform"</span>,
-  <span class="text-accent-2">"focus"</span>: [<span class="text-cat-sports">"backend"</span>, <span class="text-cat-sports">"ai"</span>, <span class="text-cat-sports">"security"</span>],
-  <span class="text-accent-2">"stack"</span>: [<span class="text-cat-sports">"Java"</span>, <span class="text-cat-sports">"TypeScript"</span>, <span class="text-cat-sports">"Python"</span>],
-  <span class="text-accent-2">"last"</span>: <span class="text-cat-sports">"Upwind Security · CTO Office"</span>,
-  <span class="text-accent-2">"path"</span>: <span class="text-cat-sports">"Security Analyst → Engineer"</span>,
-  <span class="text-accent-2">"edu"</span>: <span class="text-cat-sports">"B.Sc. Software Eng. · Braude"</span>
-{"}"}
-<span class="text-accent">➜</span> <span class="cursor inline-block h-4 w-2 translate-y-0.5 bg-accent"></span></pre>
-    </div>
   </div>
+
+  <dl class="mt-12 grid border-t-2 border-l-2 border-line sm:grid-cols-2 lg:grid-cols-4">
+    {facts.map((f, i) => (
+      <div
+        class:list={[
+          'border-r-2 border-b-2 border-line p-5',
+          i === 0 && 'bg-accent text-accent-contrast',
+        ]}
+      >
+        <dt class="font-mono text-xs font-bold tracking-widest uppercase">
+          {String(i + 1).padStart(2, '0')} / {f.k}
+        </dt>
+        <dd class="mt-6 font-display text-lg leading-tight font-bold">{f.v}</dd>
+        <dd class:list={['mt-1 text-sm', i === 0 ? 'text-accent-contrast' : 'text-muted']}>
+          {f.s}
+        </dd>
+      </div>
+    ))}
+  </dl>
 </section>

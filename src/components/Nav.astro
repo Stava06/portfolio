@@ -7,35 +7,31 @@ interface Props {
   links: { href: string; label: string }[];
 }
 const { links } = Astro.props;
-const initials = profile.name
-  .split(' ')
-  .map((p) => p[0])
-  .join('');
 ---
 
-<header class="sticky top-0 z-40 border-b border-line/70 bg-bg/85 backdrop-blur">
+<header class="sticky top-0 z-40 border-b-2 border-line bg-bg">
   <nav
     aria-label="Main"
-    class="mx-auto flex h-16 max-w-5xl items-center justify-between px-5 sm:px-8"
+    class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8"
   >
     <a
       href="/#top"
-      class="font-mono text-sm font-semibold tracking-tight text-fg hover:text-accent"
+      class="font-display text-base font-black tracking-tight uppercase hover:text-accent-ink"
     >
+      {profile.name}
       <span aria-hidden="true" class="text-accent">
-        &gt;_
+        .
       </span>
-      {initials.toLowerCase()}
-      <span class="sr-only">{profile.name}, back to top</span>
+      <span class="sr-only">, back to top</span>
     </a>
 
     <div class="flex items-center gap-2">
-      <ul class="hidden items-center gap-1 md:flex">
+      <ul class="hidden items-center md:flex">
         {links.map((l) => (
           <li>
             <a
               href={l.href}
-              class="rounded-md px-3 py-2 font-mono text-sm text-muted transition-colors hover:text-accent"
+              class="px-3 py-2 font-mono text-xs font-bold tracking-widest uppercase transition-colors hover:bg-fg hover:text-bg"
             >
               {l.label}
             </a>
@@ -44,22 +40,22 @@ const initials = profile.name
       </ul>
       <a
         href={profile.links.cv}
-        class="hidden rounded-md border border-accent px-3 py-2 font-mono text-sm text-accent transition-colors hover:bg-accent-soft sm:inline-block"
+        class="hidden h-10 items-center bg-accent px-4 font-mono text-xs font-bold tracking-widest text-accent-contrast uppercase transition-colors hover:bg-fg hover:text-bg sm:inline-flex"
       >
-        CV
+        CV ↓
       </a>
       <ThemeToggle />
       <details data-menu class="relative md:hidden">
-        <summary class="inline-flex size-10 cursor-pointer list-none items-center justify-center rounded-md border border-line text-muted hover:text-accent [&::-webkit-details-marker]:hidden">
+        <summary class="inline-flex size-10 cursor-pointer list-none items-center justify-center border-2 border-line hover:bg-fg hover:text-bg [&::-webkit-details-marker]:hidden">
           <Icon name="menu" />
           <span class="sr-only">Menu</span>
         </summary>
-        <ul class="absolute right-0 mt-2 w-48 rounded-lg border border-line bg-surface p-2 shadow-xl">
+        <ul class="absolute right-0 mt-2 w-56 border-2 border-line bg-bg">
           {links.map((l) => (
-            <li>
+            <li class="border-b-2 border-line">
               <a
                 href={l.href}
-                class="block rounded-md px-3 py-2.5 font-mono text-sm text-fg hover:bg-accent-soft hover:text-accent"
+                class="block px-4 py-3 font-mono text-sm font-bold tracking-widest uppercase hover:bg-fg hover:text-bg"
               >
                 {l.label}
               </a>
@@ -68,9 +64,9 @@ const initials = profile.name
           <li>
             <a
               href={profile.links.cv}
-              class="block rounded-md px-3 py-2.5 font-mono text-sm text-accent hover:bg-accent-soft"
+              class="block bg-accent px-4 py-3 font-mono text-sm font-bold tracking-widest text-accent-contrast uppercase"
             >
-              Download CV
+              Download CV ↓
             </a>
           </li>
         </ul>

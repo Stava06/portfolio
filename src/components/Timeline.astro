@@ -2,51 +2,34 @@
 import Icon from './Icon.astro';
 import TimelineItem from './TimelineItem.astro';
 import { layoutTimeline } from '@/lib/timeline';
-import { categories } from '@/lib/categories';
-import type { TimelineItem as Item, TimelineCategory } from '@/data/profile';
+import type { TimelineItem as Item } from '@/data/profile';
 
 interface Props {
   items: Item[];
 }
 const { items } = Astro.props;
 const placed = layoutTimeline(items);
-const usedCategories = (Object.keys(categories) as TimelineCategory[]).filter((c) =>
-  items.some((i) => i.category === c),
-);
 ---
 
 <div data-htl>
-  <div class="flex flex-wrap items-center justify-between gap-4">
-    <ul class="flex flex-wrap gap-2" aria-label="Legend">
-      {usedCategories.map((c) => (
-        <li
-          data-cat={c}
-          class="inline-flex items-center gap-1.5 rounded-full border border-(--cat)/30 bg-(--cat)/10 px-3 py-1 font-mono text-xs text-(--cat)"
-        >
-          <Icon name={c} class="size-3.5" />
-          {categories[c].label}
-        </li>
-      ))}
-    </ul>
-    <!-- Scroll buttons; hidden until JavaScript wires them up. -->
-    <div class="hidden gap-2 [.js_&]:flex">
-      <button
-        type="button"
-        data-htl-prev
-        aria-label="Scroll timeline to earlier events"
-        class="grid size-10 place-items-center rounded-full border border-line bg-surface text-fg transition hover:border-accent hover:text-accent disabled:pointer-events-none disabled:opacity-30"
-      >
-        <Icon name="arrow-left" class="size-4" />
-      </button>
-      <button
-        type="button"
-        data-htl-next
-        aria-label="Scroll timeline to later events"
-        class="grid size-10 place-items-center rounded-full border border-line bg-surface text-fg transition hover:border-accent hover:text-accent disabled:pointer-events-none disabled:opacity-30"
-      >
-        <Icon name="arrow-right" class="size-4" />
-      </button>
-    </div>
+  <!-- Scroll buttons; hidden until JavaScript wires them up. -->
+  <div class="hidden justify-end gap-2 [.js_&]:flex">
+    <button
+      type="button"
+      data-htl-prev
+      aria-label="Scroll timeline to earlier events"
+      class="grid size-11 place-items-center border-2 border-line transition-colors hover:bg-fg hover:text-bg disabled:pointer-events-none disabled:opacity-25"
+    >
+      <Icon name="arrow-left" class="size-5" />
+    </button>
+    <button
+      type="button"
+      data-htl-next
+      aria-label="Scroll timeline to later events"
+      class="grid size-11 place-items-center border-2 border-line transition-colors hover:bg-fg hover:text-bg disabled:pointer-events-none disabled:opacity-25"
+    >
+      <Icon name="arrow-right" class="size-5" />
+    </button>
   </div>
 
   <div
@@ -54,13 +37,15 @@ const usedCategories = (Object.keys(categories) as TimelineCategory[]).filter((c
     tabindex="0"
     role="region"
     aria-label="Journey timeline, oldest to newest. Scroll sideways to see more."
-    class="htl-scroll -mx-4 mt-8 overflow-x-auto px-4 pt-2 pb-8 focus-visible:outline-2 focus-visible:outline-accent sm:-mx-6 sm:px-6"
+    class="htl-scroll -mx-4 mt-8 overflow-x-auto px-4 pt-2 pb-8 sm:-mx-6 sm:px-6"
   >
     <ol class="htl">
-      {placed.map((item) => (
-        <TimelineItem item={item} />
+      {placed.map((item, i) => (
+        <TimelineItem item={item} latest={i === placed.length - 1} />
       ))}
     </ol>
   </div>
-  <p class="mt-1 font-mono text-xs text-muted">Oldest on the left, newest on the right →</p>
+  <p class="mt-1 font-mono text-xs tracking-widest text-muted uppercase">
+    Oldest left → newest right
+  </p>
 </div>
