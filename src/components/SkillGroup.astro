@@ -2,26 +2,15 @@
 interface Props {
   group: string;
   items: string[];
-  index: number;
 }
-const { group, items, index } = Astro.props;
+const { group, items } = Astro.props;
 ---
 
-<li class="group grid gap-3 border-b-2 border-line py-5 transition-colors hover:bg-accent hover:text-accent-contrast sm:grid-cols-[13rem_1fr] sm:gap-6 sm:px-3">
-  <h3 class="flex items-baseline gap-3 font-display text-xl font-extrabold tracking-tight uppercase">
-    <span class="font-mono text-xs font-bold">{String(index + 1).padStart(2, '0')}</span>
-    {group}
-  </h3>
-  <ul class="flex flex-wrap gap-x-2 gap-y-1 text-base leading-relaxed">
-    {items.map((s, i) => (
-      <li>
-        {s}
-        {i < items.length - 1 && (
-          <span aria-hidden="true" class="ml-2 text-muted group-hover:text-accent-contrast">
-            /
-          </span>
-        )}
-      </li>
+<div class="card p-6">
+  <h3 class="text-base font-semibold">{group}</h3>
+  <ul class="mt-4 flex flex-wrap gap-1.5">
+    {items.map((s) => (
+      <li class="rounded-md bg-surface-2 px-2 py-1 text-sm text-muted">{s}</li>
     ))}
   </ul>
-</li>
+</div>

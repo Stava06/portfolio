@@ -1,88 +1,77 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/inter';
-@import '@fontsource-variable/inter-tight';
 @import '@fontsource-variable/jetbrains-mono';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Swiss / brutalist theme: paper and ink, one loud orange.
- * --accent is for fills (ink text on top); --accent-ink is the accent as text colour.
+ * Calm tech theme: soft slate surfaces, one gentle blue accent, quiet borders.
  * All text pairs checked for WCAG AA.
  */
 :root {
-  --bg: #f1efe9;
-  --surface: #e7e4dc;
-  --border: #0b0b0b;
-  --hair: rgb(11 11 11 / 0.18);
-  --fg: #0b0b0b;
-  --muted: #45443f;
-  --accent: #ff5a1f;
-  --accent-ink: #a8350a;
-  --accent-contrast: #0b0b0b;
+  --bg: #fbfbfd;
+  --surface: #ffffff;
+  --surface-2: #f3f4f8;
+  --border: #e4e6ee;
+  --border-strong: #cdd1dc;
+  --fg: #1d2230;
+  --muted: #586174;
+  --accent: #3554d1;
+  --accent-soft: rgb(53 84 209 / 0.08);
+  --accent-contrast: #ffffff;
+  --dots: rgb(29 34 48 / 0.07);
   color-scheme: light;
 }
 
 .dark {
-  --bg: #0b0b0b;
-  --surface: #161616;
-  --border: #f1efe9;
-  --hair: rgb(241 239 233 / 0.16);
-  --fg: #f1efe9;
-  --muted: #a8a6a0;
-  --accent: #ff5a1f;
-  --accent-ink: #ff6a33;
-  --accent-contrast: #0b0b0b;
+  --bg: #0d1117;
+  --surface: #131922;
+  --surface-2: #19212c;
+  --border: #222b37;
+  --border-strong: #334050;
+  --fg: #e6ebf2;
+  --muted: #98a3b3;
+  --accent: #8aa9ff;
+  --accent-soft: rgb(138 169 255 / 0.1);
+  --accent-contrast: #0d1117;
+  --dots: rgb(230 235 242 / 0.06);
   color-scheme: dark;
-}
-
-/* Square corners everywhere. */
-@theme {
-  --radius-xs: 0;
-  --radius-sm: 0;
-  --radius-md: 0;
-  --radius-lg: 0;
-  --radius-xl: 0;
-  --radius-2xl: 0;
-  --radius-3xl: 0;
 }
 
 @theme inline {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Inter Tight Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+  --font-display: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-line: var(--border);
-  --color-hair: var(--hair);
+  --color-line-strong: var(--border-strong);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
   --color-accent-contrast: var(--accent-contrast);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 4.5rem;
+    scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;
   }
   body {
     @apply bg-bg font-sans text-fg antialiased;
-  }
-  h1,
-  h2,
-  h3 {
-    font-family: var(--font-display);
+    font-feature-settings: 'cv11', 'ss01';
   }
   ::selection {
     background: var(--accent);
     color: var(--accent-contrast);
   }
   :focus-visible {
-    outline: 3px solid var(--accent);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
+    border-radius: 6px;
   }
 }
 
@@ -102,10 +91,10 @@
 @media (prefers-reduced-motion: no-preference) {
   .js .reveal {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
     transition:
-      opacity 0.5s ease,
-      transform 0.5s ease;
+      opacity 0.6s ease,
+      transform 0.6s ease;
   }
   .js .reveal.is-visible {
     opacity: 1;
@@ -113,59 +102,60 @@
   }
 }
 
-/* Giant display type for the hero name: fills the width, never overflows a 320px screen. */
-.display-xl {
-  font-family: var(--font-display);
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: -0.055em;
-  line-height: 0.82;
-  font-size: clamp(3rem, 16.8vw, 15rem);
+/* Faint dot grid behind the hero, fading out downwards. */
+.dot-grid {
+  background-image: radial-gradient(var(--dots) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 60% at 30% 0%, black, transparent 75%);
 }
 
-/* Brutalist box: hard border, offset shadow on hover. */
-.card {
-  position: relative;
-  background: var(--bg);
-  border: 2px solid var(--border);
-  transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease,
-    opacity 0.5s ease;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .card:hover {
-    transform: translate(-4px, -4px);
-    box-shadow: 6px 6px 0 var(--fg);
+@layer components {
+  /* Quiet card: surface, hairline border, border warms up on hover. */
+  .card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    transition:
+      border-color 0.2s ease,
+      opacity 0.6s ease,
+      transform 0.6s ease;
   }
-}
+  .card:hover {
+    border-color: var(--border-strong);
+  }
 
-/* Primary and secondary buttons. */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.95rem 1.35rem;
-  border: 2px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  transition:
-    background-color 0.12s ease,
-    color 0.12s ease;
-}
-.btn-primary {
-  background: var(--accent);
-  color: var(--accent-contrast);
-  border-color: var(--accent);
-}
-.btn-primary:hover,
-.btn-ghost:hover {
-  background: var(--fg);
-  color: var(--bg);
-  border-color: var(--fg);
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.75rem;
+    padding: 0 1.1rem;
+    border-radius: 0.65rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      color 0.15s ease;
+  }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-contrast);
+  }
+  .btn-primary:hover {
+    filter: brightness(1.08);
+  }
+  .btn-ghost {
+    background: var(--surface);
+    color: var(--fg);
+  }
+  .btn-ghost:hover {
+    border-color: var(--border-strong);
+    background: var(--surface-2);
+  }
 }
 
 /* Long-form Markdown (project case studies, posts). */
@@ -182,7 +172,7 @@
   @apply mt-8 text-lg font-semibold text-fg;
 }
 .prose-content a {
-  @apply text-accent-ink underline decoration-accent decoration-2 underline-offset-4;
+  @apply text-accent underline decoration-accent/40 underline-offset-4;
 }
 .prose-content strong {
   @apply text-fg;
@@ -246,13 +236,13 @@
 .htl-segment {
   left: 0;
   width: var(--step);
-  height: 4px;
-  top: calc(var(--mid) - 2px);
-  background: var(--fg);
+  height: 2px;
+  top: calc(var(--mid) - 1px);
+  background: var(--border-strong);
 }
 .htl-connector {
   left: 2.5rem;
-  width: 2px;
+  width: 1px;
   height: calc(var(--band) / 2);
   bottom: 100%;
 }
@@ -271,10 +261,10 @@
   position: absolute;
   right: -2px;
   top: 50%;
-  width: 12px;
-  height: 12px;
-  border-top: 4px solid var(--fg);
-  border-right: 4px solid var(--fg);
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid var(--border-strong);
+  border-right: 2px solid var(--border-strong);
   transform: translateY(-50%) rotate(45deg);
 }
 
@@ -297,7 +287,7 @@
   }
   /* Cards above the line: measure from their bottom edge instead. */
   .htl-item:nth-child(odd) .htl-segment {
-    top: calc(100% + var(--band) / 2 - 2px);
+    top: calc(100% + var(--band) / 2 - 1px);
   }
   .htl-item:nth-child(odd) .htl-connector {
     bottom: auto;
@@ -447,5 +437,5 @@
 
 .htl-scroll {
   scrollbar-width: thin;
-  scrollbar-color: var(--fg) transparent;
+  scrollbar-color: var(--border-strong) transparent;
 }

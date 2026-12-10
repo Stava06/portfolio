@@ -11,19 +11,10 @@ import Footer from '@/components/Footer.astro';
       { href: '/#contact', label: 'Contact' },
     ]}
   />
-  <main id="main" class="mx-auto flex min-h-[70dvh] max-w-7xl flex-col justify-center px-5 sm:px-8">
-    <p class="font-mono text-xs font-bold tracking-widest text-accent-ink uppercase">
-      Error / {Astro.url.pathname}
-    </p>
-    <h1 class="display-xl mt-4">
-      404
-      <span aria-hidden="true" class="text-accent">
-        .
-      </span>
-    </h1>
-    <p class="mt-6 font-display text-2xl font-extrabold tracking-tight uppercase">
-      Nothing to see here.
-    </p>
+  <main id="main" class="mx-auto flex min-h-[70dvh] max-w-5xl flex-col justify-center px-5 sm:px-8">
+    <p class="font-mono text-sm text-accent">404</p>
+    <h1 class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">This page doesn't exist.</h1>
+    <p class="mt-3 text-muted">The link may be old, or the address has a typo.</p>
     <div class="mt-8 flex flex-wrap gap-3">
       <a href="/" class="btn btn-primary">
         Back to home

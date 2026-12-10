@@ -2,59 +2,50 @@
 import Icon from './Icon.astro';
 import { profile } from '@/data/profile';
 const { name, headline, summary, location, links } = profile;
-const [first, ...rest] = name.split(' ');
 
-// Fact table under the name. Everything here comes from the CV / profile data.
-const facts = [
-  { k: 'Now', v: 'Software Engineer, Backend & Integrations', s: 'Upwind Security · CTO Office' },
-  { k: 'Before', v: 'Security Analyst', s: 'Upwind Security' },
+// Small "at a glance" card; every line comes from the CV.
+const glance = [
+  { k: 'Most recently', v: 'Software Engineer, CTO Office', s: 'Upwind Security · 2026' },
+  { k: 'Before that', v: 'Security Analyst', s: 'Upwind Security · 2025–2026' },
   { k: 'Education', v: 'B.Sc. Software Engineering', s: "Braude · Dean's List" },
-  { k: 'Stack', v: 'Java · TypeScript · Python', s: 'AWS · Terraform · LLM APIs' },
 ];
 ---
 
-<section id="top" aria-labelledby="hero-name" class="pt-8 pb-16 sm:pt-12 sm:pb-24">
-  <!-- meta strip -->
-  <div class="grid grid-cols-2 gap-y-2 border-b-2 border-line pb-3 font-mono text-[0.7rem] tracking-widest uppercase sm:grid-cols-3 sm:text-xs">
-    <p>Portfolio / {new Date().getFullYear()}</p>
-    <p class="text-right sm:text-left">{location}</p>
-    <p class="col-span-2 flex items-center gap-2 sm:col-span-1 sm:justify-end">
-      <span aria-hidden="true" class="size-2.5 bg-accent"></span>
-      Open to new roles
-    </p>
-  </div>
+<section id="top" aria-labelledby="hero-name" class="relative pt-16 pb-16 sm:pt-24 sm:pb-20">
+  <div
+    aria-hidden="true"
+    class="dot-grid pointer-events-none absolute inset-x-0 -top-16 -z-10 h-[36rem]"
+  ></div>
 
-  <h1 id="hero-name" class="display-xl mt-6 sm:mt-8">
-    <span class="block">{first}</span>
-    <span class="block">
-      {rest.join(' ')}
-      <span aria-hidden="true" class="text-accent">
-        .
-      </span>
-    </span>
-  </h1>
+  <div class="grid items-center gap-12 lg:grid-cols-[1fr_20rem]">
+    <div>
+      <p class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs text-muted">
+        <span aria-hidden="true" class="size-1.5 rounded-full bg-emerald-500"></span>
+        Open to new roles
+      </p>
 
-  <div class="mt-10 grid gap-8 border-t-2 border-line pt-8 md:grid-cols-12 md:gap-10">
-    <p class="font-display text-3xl leading-[1.05] font-extrabold tracking-tight uppercase sm:text-4xl md:col-span-6 lg:text-5xl">
-      {headline}
-    </p>
-    <div class="md:col-span-6">
-      <p class="text-base leading-relaxed text-muted sm:text-lg">{summary}</p>
-      <div class="mt-8 flex flex-wrap gap-3">
+      <h1 id="hero-name" class="mt-6 text-4xl font-semibold tracking-tight sm:text-6xl">
+        {name}
+      </h1>
+      <p class="mt-4 text-xl text-fg/90 sm:text-2xl">{headline}</p>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{summary}</p>
+
+      <div class="mt-9 flex flex-wrap items-center gap-3">
         <a href={links.cv} download="Stav-Avraham-CV.pdf" class="btn btn-primary">
           <Icon name="download" class="size-4" />
           Download CV
         </a>
         <a href="#contact" class="btn btn-ghost">
           <Icon name="mail" class="size-4" />
-          Contact
+          Get in touch
         </a>
+        <span class="mx-1 hidden h-6 w-px bg-line sm:block" aria-hidden="true"></span>
         <a
           href={links.github}
           rel="noopener noreferrer me"
           target="_blank"
           aria-label="GitHub (opens in a new tab)"
-          class="btn btn-ghost px-4"
+          class="btn btn-ghost w-11 justify-center px-0 text-muted hover:text-fg"
         >
           <Icon name="github" class="size-5" />
         </a>
@@ -63,30 +54,26 @@ const facts = [
           rel="noopener noreferrer me"
           target="_blank"
           aria-label="LinkedIn (opens in a new tab)"
-          class="btn btn-ghost px-4"
+          class="btn btn-ghost w-11 justify-center px-0 text-muted hover:text-fg"
         >
           <Icon name="linkedin" class="size-5" />
         </a>
       </div>
-    </div>
-  </div>
 
-  <dl class="mt-12 grid border-t-2 border-l-2 border-line sm:grid-cols-2 lg:grid-cols-4">
-    {facts.map((f, i) => (
-      <div
-        class:list={[
-          'border-r-2 border-b-2 border-line p-5',
-          i === 0 && 'bg-accent text-accent-contrast',
-        ]}
-      >
-        <dt class="font-mono text-xs font-bold tracking-widest uppercase">
-          {String(i + 1).padStart(2, '0')} / {f.k}
-        </dt>
-        <dd class="mt-6 font-display text-lg leading-tight font-bold">{f.v}</dd>
-        <dd class:list={['mt-1 text-sm', i === 0 ? 'text-accent-contrast' : 'text-muted']}>
-          {f.s}
-        </dd>
-      </div>
-    ))}
-  </dl>
+      <p class="mt-8 flex items-center gap-2 text-sm text-muted">
+        <Icon name="pin" class="size-4 shrink-0" />
+        {location}
+      </p>
+    </div>
+
+    <dl class="card hidden divide-y divide-line lg:block">
+      {glance.map((g) => (
+        <div class="px-5 py-4">
+          <dt class="font-mono text-[0.7rem] text-muted">{g.k}</dt>
+          <dd class="mt-1 text-sm font-medium">{g.v}</dd>
+          <dd class="text-xs text-muted">{g.s}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
 </section>

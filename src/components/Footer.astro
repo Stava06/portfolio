@@ -3,18 +3,18 @@ import { profile } from '@/data/profile';
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t-2 border-line">
-  <div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 font-mono text-xs tracking-widest uppercase sm:flex-row sm:items-center sm:justify-between sm:px-8">
+<footer class="border-t border-line">
+  <div class="mx-auto flex max-w-5xl flex-col gap-2 px-5 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
     <p>
       © {year} {profile.name}
     </p>
     <p>
-      Astro + Tailwind ·
+      Built with Astro ·
       <a
         href={profile.links.sourceRepo}
         rel="noopener noreferrer"
         target="_blank"
-        class="underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-ink"
+        class="underline decoration-line-strong underline-offset-4 hover:text-fg"
       >
         Source<span class="sr-only"> (opens in a new tab)</span>
       </a>

@@ -4,37 +4,21 @@ interface Props {
   /** Section number, e.g. "02". */
   num: string;
   title: string;
-  /** Full-width content under the title instead of the two-column layout. */
-  wide?: boolean;
 }
-const { id, num, title, wide = false } = Astro.props;
+const { id, num, title } = Astro.props;
 ---
 
-<section
-  id={id}
-  aria-labelledby={`${id}-title`}
-  class="reveal border-t-2 border-line py-14 sm:py-20"
->
-  <div class:list={['grid grid-cols-[minmax(0,1fr)] gap-8', !wide && 'md:grid-cols-12 md:gap-10']}>
-    <div
-      class:list={[
-        !wide && 'md:col-span-4',
-        wide && 'flex flex-wrap items-end justify-between gap-6',
-      ]}
-    >
-      <div>
-        <p class="font-mono text-xs font-bold tracking-widest text-accent-ink uppercase">({num})</p>
-        <h2
-          id={`${id}-title`}
-          class="mt-2 font-display text-5xl leading-[0.9] font-black tracking-tighter uppercase sm:text-7xl"
-        >
-          {title}
-        </h2>
-      </div>
-      <slot name="aside" />
+<section id={id} aria-labelledby={`${id}-title`} class="reveal py-16 sm:py-20">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="font-mono text-xs text-accent">{num}</p>
+      <h2 id={`${id}-title`} class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+        {title}
+      </h2>
     </div>
-    <div class:list={['min-w-0', !wide && 'md:col-span-8']}>
-      <slot />
-    </div>
+    <slot name="aside" />
+  </div>
+  <div class="mt-10 min-w-0">
+    <slot />
   </div>
 </section>
