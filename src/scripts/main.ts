@@ -87,8 +87,36 @@ function initTimelineScroll() {
   });
 }
 
+// Mark the nav link of the section currently in view.
+function initScrollSpy() {
+  const links = new Map<string, HTMLAnchorElement[]>();
+  document
+    .querySelectorAll<HTMLAnchorElement>('a.nav-link[href^="/#"], a.file-link[href^="/#"]')
+    .forEach((a) => {
+      const id = a.hash.slice(1);
+      links.set(id, [...(links.get(id) ?? []), a]);
+    });
+  if (!links.size || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        links.forEach((list, id) =>
+          list.forEach((a) => a.setAttribute('aria-current', String(id === e.target.id))),
+        );
+      }
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  links.forEach((_, id) => {
+    const el = document.getElementById(id);
+    if (el) io.observe(el);
+  });
+}
+
 initThemeToggle();
 initEmailLinks();
 initReveal();
 initMobileMenu();
 initTimelineScroll();
+initScrollSpy();

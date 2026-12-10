@@ -1,0 +1,25 @@
+---
+import { profile } from '@/data/profile';
+---
+
+<div
+  aria-hidden="true"
+  class="fixed inset-x-0 bottom-0 z-50 hidden h-7 items-center justify-between border-t border-line bg-surface px-3 font-mono text-[0.7rem] text-muted lg:flex"
+>
+  <div class="flex items-center gap-4">
+    <span class="flex h-7 items-center gap-1.5 bg-linear-to-r from-[var(--c-blue)] to-[var(--c-violet)] px-3 text-accent-contrast">
+      ⎇ main
+    </span>
+    <span class="flex items-center gap-1.5">
+      <span class="ping relative size-1.5 rounded-full bg-emerald-500"></span>
+      open to new roles
+    </span>
+    <span>✓ 0 problems</span>
+  </div>
+  <div class="flex items-center gap-4">
+    <span>{profile.location}</span>
+    <span>TypeScript</span>
+    <span>UTF-8</span>
+    <span>Spaces: 2</span>
+  </div>
+</div>

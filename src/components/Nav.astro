@@ -5,16 +5,23 @@ import { profile } from '@/data/profile';
 
 interface Props {
   links: { href: string; label: string }[];
+  /** Hide on large screens, where the editor layout shows its own explorer and tabs. */
+  desktopHidden?: boolean;
 }
-const { links } = Astro.props;
+const { links, desktopHidden = false } = Astro.props;
 ---
 
-<header class="sticky top-0 z-40 border-b border-line/60 bg-bg/80 backdrop-blur-md">
+<header
+  class:list={[
+    'sticky top-0 z-40 border-b border-line/60 bg-bg/80 backdrop-blur-md',
+    desktopHidden && 'lg:hidden',
+  ]}
+>
   <nav
     aria-label="Main"
     class="mx-auto flex h-16 max-w-5xl items-center justify-between px-5 sm:px-8"
   >
-    <a href="/#top" class="text-[0.95rem] font-semibold tracking-tight hover:text-accent">
+    <a href="/#top" class="font-mono text-sm font-semibold tracking-tight hover:text-accent">
       {profile.name}
       <span class="sr-only">, back to top</span>
     </a>
@@ -25,7 +32,7 @@ const { links } = Astro.props;
           <li>
             <a
               href={l.href}
-              class="rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:text-fg"
+              class="nav-link relative rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:text-fg"
             >
               {l.label}
             </a>
@@ -64,4 +71,5 @@ const { links } = Astro.props;
       </details>
     </div>
   </nav>
+  <div aria-hidden="true" class="progress absolute inset-x-0 -bottom-px h-0.5"></div>
 </header>

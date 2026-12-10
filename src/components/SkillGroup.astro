@@ -1,16 +1,32 @@
 ---
+import Icon, { type IconName } from './Icon.astro';
+
 interface Props {
   group: string;
   items: string[];
 }
 const { group, items } = Astro.props;
+
+const styles: Record<string, { icon: IconName; tone: string }> = {
+  Backend: { icon: 'server', tone: 'blue' },
+  'AI / ML': { icon: 'sparkles', tone: 'violet' },
+  Security: { icon: 'shield', tone: 'rose' },
+  'Frontend / Full Stack': { icon: 'layout', tone: 'teal' },
+  'DevOps / Cloud': { icon: 'cloud', tone: 'amber' },
+};
+const style = styles[group] ?? { icon: 'server' as IconName, tone: 'blue' };
 ---
 
-<div class="card p-6">
-  <h3 class="text-base font-semibold">{group}</h3>
+<div data-tone={style.tone} class="card reveal p-6">
+  <div class="flex items-center gap-3">
+    <span class="inline-flex size-9 items-center justify-center rounded-lg bg-tone/12 text-tone">
+      <Icon name={style.icon} class="size-[18px]" />
+    </span>
+    <h3 class="text-base font-semibold">{group}</h3>
+  </div>
   <ul class="mt-4 flex flex-wrap gap-1.5">
     {items.map((s) => (
-      <li class="rounded-md bg-surface-2 px-2 py-1 text-sm text-muted">{s}</li>
+      <li class="rounded-md bg-surface-2 px-2 py-1 font-mono text-[0.78rem] text-muted">{s}</li>
     ))}
   </ul>
 </div>

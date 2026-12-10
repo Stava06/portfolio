@@ -11,7 +11,7 @@ const hasBody = Boolean(project.body?.trim());
 const link = 'inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-fg';
 ---
 
-<article class="card flex flex-col p-6">
+<article data-tone="violet" class="card reveal flex flex-col p-6">
   {image && (
     <img
       src={image}
@@ -21,10 +21,10 @@ const link = 'inline-flex items-center gap-1.5 text-sm text-muted transition-col
       class="mb-5 aspect-video w-full rounded-lg border border-line object-cover"
     />
   )}
-  {roles.length > 0 && <p class="font-mono text-xs text-accent">{roles.join(' · ')}</p>}
+  {roles.length > 0 && <p class="font-mono text-xs text-tone">{roles.join(' · ')}</p>}
   <h3 class="mt-2 text-lg font-semibold">
     {hasBody ? (
-      <a href={`/projects/${project.id}/`} class="hover:text-accent">
+      <a href={`/projects/${project.id}/`} class="hover:text-tone">
         {title}
       </a>
     ) : (

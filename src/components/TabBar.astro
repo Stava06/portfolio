@@ -1,0 +1,30 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { fileFor } from '@/lib/files';
+
+interface Props {
+  ids: string[];
+}
+const { ids } = Astro.props;
+const tabs = ['top', ...ids].map((id) => ({ id, ...fileFor(id) }));
+---
+
+<header class="sticky top-0 z-40 hidden h-10 items-stretch border-b border-line bg-surface/90 backdrop-blur-md lg:flex">
+  <nav aria-label="Open files" class="flex min-w-0 flex-1 overflow-x-auto">
+    {tabs.map((t) => (
+      <a
+        href={`/#${t.id}`}
+        data-tone={t.tone}
+        class="tab file-link flex shrink-0 items-center gap-2 border-r border-line px-4 font-mono text-[0.78rem] text-muted transition-colors hover:text-fg"
+      >
+        <span aria-hidden="true" class="text-[0.62rem] font-bold text-tone">
+          {t.glyph}
+        </span>
+        {t.file}
+      </a>
+    ))}
+  </nav>
+  <div class="flex items-center px-2">
+    <ThemeToggle />
+  </div>
+</header>
