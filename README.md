@@ -53,12 +53,12 @@ scripts/
 collections at build time. Projects, Writing and Certifications are not rendered at all, and
 drop out of the nav, while they are empty. Adding one Markdown file makes them appear.
 
-**Journey timeline.** `lib/timeline.ts` turns the flat `timeline` array into year rows (newest
-first). Each card sits in the row of its start year and sides alternate, so events that start in
-the same year sit on opposite sides at the same height. Multi-year events get a colored bar on the
-spine (greedy interval "lane" assignment), which makes overlaps such as study, volunteering, work
-and reserve duty visible. Below 768px it collapses to one column with the line on the left.
-Colors and lanes are applied with `data-*` attributes, not inline styles, so the CSP stays strict.
+**Journey timeline.** A horizontal line read left to right, oldest first. `lib/timeline.ts`
+sorts the `timeline` array by start year and alternates cards above and below the line, so events
+that overlap in time sit next to each other on opposite sides. The layout is a three-row CSS grid
+(cards, line, cards) placed with `nth-child` rules in `global.css`, not inline styles, so the CSP
+stays strict. The track scrolls sideways on every screen size, with prev/next buttons when
+JavaScript is on.
 
 **Theme.** Dark by default, `prefers-color-scheme: light` respected, and the user's choice is
 stored in `localStorage`. A tiny blocking `public/theme-init.js` sets the class before first paint.

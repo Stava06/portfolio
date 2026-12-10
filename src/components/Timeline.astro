@@ -9,61 +9,58 @@ interface Props {
   items: Item[];
 }
 const { items } = Astro.props;
-// Only years where something starts get a marker, so the line stays dense and readable.
-const rows = layoutTimeline(items).rows.filter((r) => r.left.length + r.right.length > 0);
+const placed = layoutTimeline(items);
 const usedCategories = (Object.keys(categories) as TimelineCategory[]).filter((c) =>
   items.some((i) => i.category === c),
 );
 ---
 
-<div>
-  <ul class="flex flex-wrap gap-2" aria-label="Legend">
-    {usedCategories.map((c) => (
-      <li
-        data-cat={c}
-        class="inline-flex items-center gap-1.5 rounded-full border border-(--cat)/30 bg-(--cat)/10 px-3 py-1 font-mono text-xs text-(--cat)"
-      >
-        <Icon name={c} class="size-3.5" />
-        {categories[c].label}
-      </li>
-    ))}
-  </ul>
-
-  <div class="relative mt-12 pb-6">
-    <!-- the vertical line: left on mobile, centred on desktop -->
-    <div
-      aria-hidden="true"
-      class="spine absolute top-2 bottom-0 left-5 w-1 -translate-x-1/2 rounded-full md:left-1/2"
-    ></div>
-
-    <ol class="relative space-y-6 md:space-y-4">
-      {rows.map((row) => (
-        <li class="relative">
-          <p class="absolute top-0 left-5 z-10 -translate-x-1/2 rounded-full border border-line bg-bg px-3 py-1 font-display text-sm font-bold tracking-wide text-fg shadow-[0_0_0_4px_var(--bg)] md:left-1/2">
-            {row.year}
-          </p>
-          <div class="grid gap-6 pt-14 pl-12 md:grid-cols-2 md:gap-x-24 md:pl-0">
-            {row.left.length > 0 && (
-              <div class="flex flex-col gap-6 md:col-start-1">
-                {row.left.map((item) => (
-                  <TimelineItem item={item} />
-                ))}
-              </div>
-            )}
-            {row.right.length > 0 && (
-              <div class="flex flex-col gap-6 md:col-start-2 md:row-start-1">
-                {row.right.map((item) => (
-                  <TimelineItem item={item} />
-                ))}
-              </div>
-            )}
-          </div>
+<div data-htl>
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <ul class="flex flex-wrap gap-2" aria-label="Legend">
+      {usedCategories.map((c) => (
+        <li
+          data-cat={c}
+          class="inline-flex items-center gap-1.5 rounded-full border border-(--cat)/30 bg-(--cat)/10 px-3 py-1 font-mono text-xs text-(--cat)"
+        >
+          <Icon name={c} class="size-3.5" />
+          {categories[c].label}
         </li>
       ))}
-    </ol>
-    <span
-      aria-hidden="true"
-      class="absolute bottom-0 left-5 size-3 -translate-x-1/2 rounded-full bg-line md:left-1/2"
-    ></span>
+    </ul>
+    <!-- Scroll buttons; hidden until JavaScript wires them up. -->
+    <div class="hidden gap-2 [.js_&]:flex">
+      <button
+        type="button"
+        data-htl-prev
+        aria-label="Scroll timeline to earlier events"
+        class="grid size-10 place-items-center rounded-full border border-line bg-surface text-fg transition hover:border-accent hover:text-accent disabled:pointer-events-none disabled:opacity-30"
+      >
+        <Icon name="arrow-left" class="size-4" />
+      </button>
+      <button
+        type="button"
+        data-htl-next
+        aria-label="Scroll timeline to later events"
+        class="grid size-10 place-items-center rounded-full border border-line bg-surface text-fg transition hover:border-accent hover:text-accent disabled:pointer-events-none disabled:opacity-30"
+      >
+        <Icon name="arrow-right" class="size-4" />
+      </button>
+    </div>
   </div>
+
+  <div
+    data-htl-track
+    tabindex="0"
+    role="region"
+    aria-label="Journey timeline, oldest to newest. Scroll sideways to see more."
+    class="htl-scroll -mx-4 mt-8 overflow-x-auto px-4 pt-2 pb-8 focus-visible:outline-2 focus-visible:outline-accent sm:-mx-6 sm:px-6"
+  >
+    <ol class="htl">
+      {placed.map((item) => (
+        <TimelineItem item={item} />
+      ))}
+    </ol>
+  </div>
+  <p class="mt-1 font-mono text-xs text-muted">Oldest on the left, newest on the right →</p>
 </div>

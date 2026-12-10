@@ -58,7 +58,30 @@ function initMobileMenu() {
   });
 }
 
+// Prev/next buttons for the horizontal Journey timeline.
+function initTimelineScroll() {
+  document.querySelectorAll<HTMLElement>('[data-htl]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-htl-track]');
+    const prev = root.querySelector<HTMLButtonElement>('[data-htl-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-htl-next]');
+    if (!track || !prev || !next) return;
+    const smooth = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+    const by = (dir: number) =>
+      track.scrollBy({ left: dir * track.clientWidth * 0.8, behavior: smooth ? 'smooth' : 'auto' });
+    const sync = () => {
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    };
+    prev.addEventListener('click', () => by(-1));
+    next.addEventListener('click', () => by(1));
+    track.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  });
+}
+
 initThemeToggle();
 initEmailLinks();
 initReveal();
 initMobileMenu();
+initTimelineScroll();
