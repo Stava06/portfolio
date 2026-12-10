@@ -1,7 +1,13 @@
 ---
 import Icon from './Icon.astro';
 import { profile } from '@/data/profile';
+import { buildGitLog } from '@/lib/gitlog';
 const { name, headline, summary, location, links } = profile;
+
+// The five newest "commits" for the decorative terminal (full graph is in the Journey section).
+const log = buildGitLog(profile.timeline)
+  .slice(0, 5)
+  .map((c) => ({ ...c, short: c.title.length > 30 ? `${c.title.slice(0, 29)}…` : c.title }));
 ---
 
 <section id="top" aria-labelledby="hero-name" class="relative pt-16 pb-16 sm:pt-24 sm:pb-20">
@@ -70,11 +76,29 @@ const { name, headline, summary, location, links } = profile;
     </div>
 
     <div aria-hidden="true" class="card rise rise-6 hidden overflow-hidden lg:block">
-      <div class="flex items-center justify-between border-b border-line px-4 py-2.5">
-        <span class="font-mono text-xs text-muted">profile.ts</span>
-        <span class="font-mono text-[0.65rem] text-muted">TS</span>
+      <div class="flex items-center gap-1.5 border-b border-line px-4 py-2.5">
+        <span class="size-2.5 rounded-full bg-[#ff5f57]/80"></span>
+        <span class="size-2.5 rounded-full bg-[#febc2e]/80"></span>
+        <span class="size-2.5 rounded-full bg-[#28c840]/80"></span>
+        <span class="ml-2 font-mono text-xs text-muted">~/stav-avraham</span>
       </div>
-      <pre class="code overflow-hidden px-3 py-4 font-mono text-[0.78rem] leading-6"><span class="cl"><span class="tok-k">export const</span> stav = {"{"}</span><span class="cl">  <span class="tok-p">role</span>: <span class="tok-s">'Software Engineer'</span>,</span><span class="cl">  <span class="tok-p">team</span>: <span class="tok-s">'Upwind · CTO Office'</span>,</span><span class="cl">  <span class="tok-p">before</span>: <span class="tok-s">'Security Analyst'</span>,</span><span class="cl">  <span class="tok-p">stack</span>: [<span class="tok-s">'Java'</span>, <span class="tok-s">'TS'</span>, <span class="tok-s">'Python'</span>],</span><span class="cl">  <span class="tok-p">cloud</span>: <span class="tok-s">'AWS'</span>,</span><span class="cl">  <span class="tok-p">edu</span>: <span class="tok-s">'B.Sc. SE · Braude'</span>,</span><span class="cl">  <span class="tok-p">openToWork</span>: <span class="tok-b">true</span>,</span><span class="cl">{"}"};<span class="caret ml-0.5 inline-block h-4 w-[2px] translate-y-0.5 bg-fg"></span></span></pre>
+      <div class="code px-4 py-4 font-mono text-[0.76rem] leading-6">
+        <span class="cl">
+          <span class="text-[var(--c-teal)]">$</span> git log --oneline -5
+        </span>
+        {log.map((c) => (
+          <span class="cl" data-tone={c.branch.tone}>
+            <span class="text-tone">{c.hash}</span>{' '}
+            {c.label && <span class="text-[var(--c-amber)]">({c.label}) </span>}
+            <span class="text-tone">{c.branch.type}:</span>{' '}
+            <span class="text-fg/85">{c.short}</span>
+          </span>
+        ))}
+        <span class="cl">
+          <span class="text-[var(--c-teal)]">$</span>{' '}
+          <span class="caret ml-0.5 inline-block h-4 w-2 translate-y-0.5 bg-fg/70"></span>
+        </span>
+      </div>
     </div>
   </div>
 </section>

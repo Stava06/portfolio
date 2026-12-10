@@ -37,8 +37,8 @@ src/
   content.config.ts        schemas for the projects + posts Markdown collections
   content/projects/*.md    one file per project  (files starting with _ are ignored)
   content/posts/*.md       one file per post
-  lib/timeline.ts          pure layout logic for the Journey timeline
-  components/              Hero, Nav, Section, SkillGroup, Timeline, TimelineItem, ProjectCard, ...
+  lib/gitlog.ts            git-log layout logic for the Journey section
+  components/              Hero, Nav, Section, SkillGroup, GitGraph, Explorer, TabBar, ...
   layouts/                 BaseLayout (SEO, JSON-LD, theme), ArticleLayout (Markdown pages)
   pages/                   index, 404, cv (→ /cv.pdf), projects/[slug], writing/[slug]
   scripts/main.ts          the only client JS: theme toggle, scroll reveal, email de-obfuscation
@@ -53,12 +53,12 @@ scripts/
 collections at build time. Projects, Writing and Certifications are not rendered at all, and
 drop out of the nav, while they are empty. Adding one Markdown file makes them appear.
 
-**Journey timeline.** A horizontal line read left to right, oldest first. `lib/timeline.ts`
-sorts the `timeline` array by start year and alternates cards above and below the line, so events
-that overlap in time sit next to each other on opposite sides. The layout is a three-row CSS grid
-(cards, line, cards) placed with `nth-child` rules in `global.css`, not inline styles, so the CSP
-stays strict. The track scrolls sideways on every screen size, with prev/next buttons when
-JavaScript is on. With JavaScript it opens scrolled to the newest end.
+**Journey as a git log.** `lib/gitlog.ts` turns the flat `timeline` array into a
+`git log --graph` view, newest first. Each category is a branch with a fixed lane (`main` for
+work, then `education`, `service`, `community`, `sports`); every item is a commit with a short
+hash derived from its text. A lane's line runs from the commit up to the newest row still inside
+the item's date range, so periods that overlapped in real life run in parallel. Highlights open as
+`+` diff lines. Everything is static HTML with `data-*` tone attributes, so the CSP stays strict.
 
 **Theme.** Dark by default, `prefers-color-scheme: light` respected, and the user's choice is
 stored in `localStorage`. A tiny blocking `public/theme-init.js` sets the class before first paint.

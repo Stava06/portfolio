@@ -5,7 +5,7 @@ export const files: Record<string, FileInfo> = {
   top: { file: 'README.md', glyph: '#', tone: 'blue', prefix: '#' },
   about: { file: 'about.md', glyph: '#', tone: 'blue', prefix: '#' },
   skills: { file: 'skills.ts', glyph: 'TS', tone: 'violet', prefix: '//' },
-  journey: { file: 'journey.json', glyph: '{}', tone: 'amber', prefix: '//' },
+  journey: { file: 'git-log', glyph: '⎇', tone: 'amber', prefix: '//' },
   projects: { file: 'projects.md', glyph: '#', tone: 'teal', prefix: '#' },
   writing: { file: 'writing.md', glyph: '#', tone: 'teal', prefix: '#' },
   certifications: { file: 'certs.yml', glyph: '≡', tone: 'rose', prefix: '#' },

@@ -63,7 +63,7 @@ Open `src/data/profile.ts`. Everything is labeled:
   },
   ```
 
-  The order doesn't matter: the timeline sorts itself oldest to newest, left to right, and alternates cards above and below the line.
+  The order doesn't matter: the Journey sorts itself newest first and puts each item on its category's branch in the git graph.
   `confidential: true` shows a "Details classified" badge and hides the description.
 
 - `certifications`: add `{ name: 'AWS Certified Developer', issuer: 'AWS', year: '2027', url: '...' }`

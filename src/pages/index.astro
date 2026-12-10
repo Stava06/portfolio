@@ -5,7 +5,7 @@ import Nav from '@/components/Nav.astro';
 import Hero from '@/components/Hero.astro';
 import Section from '@/components/Section.astro';
 import SkillGroup from '@/components/SkillGroup.astro';
-import Timeline from '@/components/Timeline.astro';
+import GitGraph from '@/components/GitGraph.astro';
 import ProjectCard from '@/components/ProjectCard.astro';
 import Contact from '@/components/Contact.astro';
 import Footer from '@/components/Footer.astro';
@@ -71,7 +71,7 @@ const fmtDate = (d: Date) =>
 
         {has('journey') && (
           <Section id="journey" title="Journey">
-            <Timeline items={profile.timeline} />
+            <GitGraph items={profile.timeline} />
           </Section>
         )}
 
