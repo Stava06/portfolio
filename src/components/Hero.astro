@@ -5,22 +5,9 @@ const { name, headline, summary, location, links } = profile;
 ---
 
 <section id="top" aria-labelledby="hero-name" class="relative pt-16 pb-16 sm:pt-24 sm:pb-20">
-  <div
-    aria-hidden="true"
-    class="dot-grid pointer-events-none absolute inset-x-0 -top-16 -z-10 h-[36rem]"
-  ></div>
-  <div
-    aria-hidden="true"
-    class="aurora pointer-events-none absolute inset-x-0 -top-16 -z-20 h-[36rem]"
-  >
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
-
   <div class="grid items-center gap-12 xl:grid-cols-[1fr_22rem] lg:grid-cols-[1fr_20rem]">
     <div>
-      <p class="rise rise-1 inline-flex font-mono items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1 text-xs text-muted backdrop-blur">
+      <p class="rise rise-1 inline-flex font-mono items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs text-muted">
         <span aria-hidden="true" class="ping relative size-1.5 rounded-full bg-emerald-500"></span>
         Open to new roles
       </p>
@@ -30,7 +17,7 @@ const { name, headline, summary, location, links } = profile;
         id="hero-name"
         class="rise rise-2 mt-2 text-4xl font-semibold sm:text-[3.4rem] sm:leading-tight"
       >
-        <span class="text-gradient">{name}</span>
+        {name}
       </h1>
       <p class="rise rise-3 mt-4 font-mono text-lg text-fg/90 sm:text-xl">
         <span aria-hidden="true" class="text-[var(--c-teal)]">
@@ -82,10 +69,7 @@ const { name, headline, summary, location, links } = profile;
       </p>
     </div>
 
-    <div
-      aria-hidden="true"
-      class="card rise rise-6 hidden overflow-hidden bg-surface/85 backdrop-blur lg:block"
-    >
+    <div aria-hidden="true" class="card rise rise-6 hidden overflow-hidden lg:block">
       <div class="flex items-center justify-between border-b border-line px-4 py-2.5">
         <span class="font-mono text-xs text-muted">profile.ts</span>
         <span class="font-mono text-[0.65rem] text-muted">TS</span>

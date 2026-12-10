@@ -46,7 +46,7 @@ const fmtDate = (d: Date) =>
     <div class="min-w-0 lg:pb-7">
       <Nav links={sections.map((s) => ({ href: `/#${s.id}`, label: s.label }))} desktopHidden />
       <TabBar ids={sections.map((s) => s.id)} />
-      <main id="main" class="mx-auto max-w-5xl px-5 sm:px-8 lg:px-12">
+      <main id="main" class="mx-auto max-w-5xl px-5 sm:px-8 lg:mx-0 lg:max-w-6xl lg:px-14">
         <Hero />
 
         {has('about') && (
@@ -135,7 +135,7 @@ const fmtDate = (d: Date) =>
           <Contact />
         </Section>
       </main>
-      <Footer />
+      <Footer editor />
     </div>
   </div>
   <StatusBar />

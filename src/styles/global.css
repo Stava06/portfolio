@@ -19,14 +19,12 @@
   --accent: #3554d1;
   --accent-soft: rgb(53 84 209 / 0.08);
   --accent-contrast: #ffffff;
-  --dots: rgb(29 34 48 / 0.07);
   /* Gentle palette, deep enough for AA text on white. */
   --c-blue: #3554d1;
   --c-violet: #7148c7;
   --c-teal: #0f7a73;
   --c-rose: #c0305f;
   --c-amber: #a35c00;
-  --aurora-opacity: 0.35;
   color-scheme: light;
 }
 
@@ -41,14 +39,12 @@
   --accent: #8aa9ff;
   --accent-soft: rgb(138 169 255 / 0.1);
   --accent-contrast: #0d1117;
-  --dots: rgb(230 235 242 / 0.06);
   /* Same hues as soft pastels for the dark background. */
   --c-blue: #8aa9ff;
   --c-violet: #b79cff;
   --c-teal: #6fd6c8;
   --c-rose: #ff9cb8;
   --c-amber: #f5c26b;
-  --aurora-opacity: 0.22;
   color-scheme: dark;
 }
 
@@ -145,13 +141,6 @@
   }
 }
 
-/* Faint dot grid behind the hero, fading out downwards. */
-.dot-grid {
-  background-image: radial-gradient(var(--dots) 1px, transparent 1px);
-  background-size: 22px 22px;
-  mask-image: radial-gradient(ellipse 70% 60% at 30% 0%, black, transparent 75%);
-}
-
 @layer components {
   /* Quiet card: surface, hairline border; on hover it lifts and picks up its tone. */
   .card {
@@ -190,7 +179,7 @@
       color 0.15s ease;
   }
   .btn-primary {
-    background: linear-gradient(120deg, var(--c-blue), var(--c-violet));
+    background: var(--accent);
     border-color: transparent;
     color: var(--accent-contrast);
   }
@@ -485,66 +474,26 @@
 }
 
 .htl-scroll {
+  /* Soft fade at both edges so cards slide out of view instead of being cut off. */
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 2.5rem,
+    black calc(100% - 2.5rem),
+    transparent
+  );
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
 }
 
 /* ---------- Colour and motion ---------- */
 
-/* Name in a slow, soft gradient. */
-.text-gradient {
-  background: linear-gradient(
-    100deg,
-    var(--fg) 10%,
-    var(--c-blue) 45%,
-    var(--c-violet) 70%,
-    var(--c-teal)
-  );
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 /* Blurred colour glows behind the hero. */
-.aurora {
-  overflow: hidden;
-  mask-image: radial-gradient(ellipse 60% 60% at 50% 40%, black 30%, transparent 100%);
-}
-.aurora > span {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(70px);
-  opacity: var(--aurora-opacity);
-}
-.aurora > span:nth-child(1) {
-  top: -6rem;
-  left: -4rem;
-  width: 26rem;
-  height: 20rem;
-  background: var(--c-blue);
-}
-.aurora > span:nth-child(2) {
-  top: -2rem;
-  right: -6rem;
-  width: 24rem;
-  height: 22rem;
-  background: var(--c-violet);
-}
-.aurora > span:nth-child(3) {
-  top: 12rem;
-  left: 35%;
-  width: 22rem;
-  height: 14rem;
-  background: var(--c-teal);
-  opacity: calc(var(--aurora-opacity) * 0.7);
-}
-
 /* Thin reading-progress bar under the nav (browsers with scroll-driven animations only). */
 .progress {
   transform-origin: 0 50%;
   transform: scaleX(0);
-  background: linear-gradient(90deg, var(--c-blue), var(--c-violet), var(--c-teal));
+  background: var(--accent);
 }
 
 /* Nav link for the section in view. */
@@ -562,7 +511,7 @@
   bottom: 0.2rem;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--c-blue), var(--c-violet));
+  background: var(--accent);
   transform: scaleX(0);
   transition: transform 0.3s ease;
 }
@@ -600,38 +549,6 @@
       opacity: 1;
       transform: none;
       filter: none;
-    }
-  }
-
-  .text-gradient {
-    animation: shimmer 9s ease-in-out infinite alternate;
-  }
-  @keyframes shimmer {
-    from {
-      background-position: 0% 50%;
-    }
-    to {
-      background-position: 100% 50%;
-    }
-  }
-
-  .aurora > span:nth-child(1) {
-    animation: drift-a 18s ease-in-out infinite alternate;
-  }
-  .aurora > span:nth-child(2) {
-    animation: drift-b 22s ease-in-out infinite alternate;
-  }
-  .aurora > span:nth-child(3) {
-    animation: drift-a 26s ease-in-out infinite alternate-reverse;
-  }
-  @keyframes drift-a {
-    to {
-      transform: translate(5rem, 2.5rem) scale(1.12);
-    }
-  }
-  @keyframes drift-b {
-    to {
-      transform: translate(-4rem, 3rem) scale(0.92);
     }
   }
 

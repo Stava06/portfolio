@@ -27,10 +27,7 @@ const highlights = item.confidential ? [] : (item.highlights ?? []);
   </span>
 
   <article class="card overflow-hidden p-5">
-    <span
-      aria-hidden="true"
-      class="absolute inset-x-0 top-0 h-0.5 bg-linear-to-r from-tone/70 to-transparent"
-    ></span>
+    <span aria-hidden="true" class="absolute inset-x-0 top-0 h-0.5 bg-tone/60"></span>
     <div class="flex items-center justify-between gap-3 text-xs text-muted">
       <p class="inline-flex items-center gap-1.5 text-tone">
         <Icon name={item.category} class="size-3.5" />
