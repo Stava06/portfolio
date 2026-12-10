@@ -76,7 +76,14 @@ function initTimelineScroll() {
     next.addEventListener('click', () => by(1));
     track.addEventListener('scroll', sync, { passive: true });
     window.addEventListener('resize', sync);
-    sync();
+    // Open at the newest end so the latest role is in view first.
+    const toNewest = () => {
+      track.scrollLeft = track.scrollWidth;
+      sync();
+    };
+    toNewest();
+    // Web fonts can change card sizes after load; re-anchor once they are in.
+    void document.fonts?.ready.then(toNewest);
   });
 }
 

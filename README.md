@@ -58,7 +58,7 @@ sorts the `timeline` array by start year and alternates cards above and below th
 that overlap in time sit next to each other on opposite sides. The layout is a three-row CSS grid
 (cards, line, cards) placed with `nth-child` rules in `global.css`, not inline styles, so the CSP
 stays strict. The track scrolls sideways on every screen size, with prev/next buttons when
-JavaScript is on.
+JavaScript is on. With JavaScript it opens scrolled to the newest end.
 
 **Theme.** Dark by default, `prefers-color-scheme: light` respected, and the user's choice is
 stored in `localStorage`. A tiny blocking `public/theme-init.js` sets the class before first paint.
