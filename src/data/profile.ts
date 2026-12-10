@@ -41,9 +41,8 @@ export const profile: Profile = {
   name: 'Stav Avraham',
   headline: 'Backend & AI Engineer with a security mindset',
   summary:
-    'Software engineer building backend services and third-party integrations in Java, TypeScript and Python on AWS. Promoted into engineering from a security analyst role, so I build with production security in mind.',
-  // TODO(owner): confirm location and work-mode wording.
-  location: 'Based in Israel · Open to hybrid/remote',
+    'Junior Software Engineer focused on backend services and third-party integrations in Java, TypeScript/Node.js and Python on AWS, most recently at Upwind Security. Promoted into engineering from a security analyst role, bringing production security context most junior developers lack.',
+  location: 'Ramat Gan, Israel',
   targetRoles: ['Backend', 'AI', 'Security', 'Full Stack'],
   links: {
     email: 'stavraham2@gmail.com',
@@ -56,8 +55,7 @@ export const profile: Profile = {
   about: [
     'I started at Upwind Security as a security analyst, triaging alerts and CVEs in customer cloud environments, and was promoted into engineering in the CTO Office.',
     'That path shapes how I build: I think about what an attacker, a noisy alert or a vulnerable dependency would do to a service before it ships.',
-    'Day to day I write backend services and integrations in Java, TypeScript/Node.js and Python, ship them to AWS through GitHub Actions and Terraform, and wire LLM APIs into real workflows.',
-    'I like cleaning up as much as building: removing stale feature flags and dead code paths without regressions is part of keeping a system reliable.',
+    'Day to day I write backend services and integrations in Java, TypeScript/Node.js and Python, ship them to AWS through GitHub Actions and Terraform, and wire LLM APIs into real services. I work AI-assisted daily with Claude Code, Cursor and Copilot.',
     'I am looking for a development role where AI is part of the product, not just the tooling.',
   ],
   skills: [
@@ -67,6 +65,7 @@ export const profile: Profile = {
         'Java',
         'TypeScript / Node.js',
         'Python',
+        'Spring Boot',
         'C',
         'SQL',
         'REST APIs',
@@ -77,7 +76,9 @@ export const profile: Profile = {
       group: 'AI / ML',
       items: [
         'LLM API integration',
+        'Agentic workflows',
         'Prompt engineering',
+        'AI-assisted development',
         'Claude Code',
         'Cursor',
         'GitHub Copilot',
@@ -89,8 +90,9 @@ export const profile: Profile = {
         'CVE research & remediation',
         'Cloud alert triage',
         'Incident investigation & root cause',
-        'Detection tuning',
-        'Dependency & base-image upgrades',
+        'Vulnerability scanning (Grype)',
+        'Dependency upgrades',
+        'FedRAMP environments',
       ],
     },
     {
@@ -111,11 +113,10 @@ export const profile: Profile = {
       dateLabel: 'May – Nov 2026',
       category: 'work',
       highlights: [
-        'Promoted from Security Analyst; owned backend and third-party integration work in the CTO Office.',
-        'Led a company-wide feature flag cleanup, removing dead code paths across services without regressions.',
-        'Drove CVE remediation across services: upgraded dependencies and base images and kept services healthy.',
-        'Built services, integrations and internal tooling in Java, TypeScript/Node.js and Python, shipped to AWS via GitHub Actions and Terraform.',
-        'Integrated LLM APIs into internal services to automate engineering and security work.',
+        'Promoted from Security Analyst into engineering; owned backend and third-party integration work in the CTO Office, reporting to the Director of Operations.',
+        'Drove CVE remediation across services with an agentic skill that scans with Grype and upgrades vulnerable dependencies.',
+        'Led the build of a new FedRAMP dev environment and carried it through to production.',
+        'Developed services, integrations and internal tooling primarily in Java (Spring Boot), plus TypeScript/Node.js and Python, shipped to AWS via GitHub Actions CI/CD and Terraform.',
       ],
     },
     {
@@ -126,11 +127,10 @@ export const profile: Profile = {
       dateLabel: 'Dec 2025 – May 2026',
       category: 'work',
       highlights: [
-        'Investigated alerts across customer cloud environments from detection through root cause to recommendation.',
-        'Reduced alert noise through detection tuning and regex exclusions for repetitive false positives.',
-        'Researched and triaged CVEs affecting customer workloads into prioritised remediation guidance.',
+        'Triaged and investigated alerts across customer cloud environments, taking incidents from detection through root cause to customer-facing recommendation.',
+        'Researched and triaged CVEs affecting customer workloads, turning advisories into prioritised remediation guidance.',
         'Built automation scripts and internal tools that replaced manual analyst workflows.',
-        'Led the analyst onboarding track and built an automated internal learning site for new hires.',
+        'Interviewed candidates and led the onboarding track for new security analysts, building an automated learning site that trains new hires end to end.',
       ],
     },
     {
@@ -139,7 +139,10 @@ export const profile: Profile = {
       start: 2022,
       end: 2026,
       category: 'education',
-      highlights: ["Dean's List"],
+      highlights: [
+        "Dean's List",
+        'Capstone: MOSAIC, an agentic AI system (Supervisor → Generator → Critic) that turns system models into runnable full-stack React + Flask applications.',
+      ],
       description:
         'Data structures, algorithms, OOP, databases (SQL), operating systems, computational complexity and software development methodologies.',
     },
@@ -162,12 +165,15 @@ export const profile: Profile = {
       confidential: true,
     },
     {
-      title: 'Basic Training Commander',
-      org: 'IDF',
+      title: 'Classified Role, Captain',
+      org: 'Israel Defense Forces',
       start: 2017,
       end: 2021,
       category: 'military',
-      description: 'Lieutenant · Deputy Company Commander. Led and trained new recruits.',
+      highlights: [
+        'Solved complex problems under pressure, improving logic and technical accuracy.',
+        'Operated secure, sensitive systems with strict reliability, making fast strategic decisions.',
+      ],
     },
     {
       title: 'Pre-Military Leadership Academy (Mechina)',
