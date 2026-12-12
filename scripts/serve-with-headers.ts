@@ -1,6 +1,7 @@
 // Serves dist/ locally with the same headers and redirects as render.yaml, so the CSP can be
 // tested before deploying (`npm run build && npm run preview:headers`). Dev tool only.
-// Set PUBLIC_TRACKER_URL to also allow a local visit notifier in connect-src.
+// Rewrites to a full URL are proxied like on Render; NOTIFIER_URL overrides that target locally
+// (e.g. NOTIFIER_URL=http://localhost:8787/v for a dry-run notifier).
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
@@ -30,7 +31,6 @@ function readBlueprint(text: string) {
   return { routes: list('routes'), headers: list('headers') };
 }
 const config = readBlueprint(await readFile('render.yaml', 'utf8'));
-const tracker = process.env.PUBLIC_TRACKER_URL;
 
 const types: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
@@ -48,6 +48,24 @@ const toRegex = (src: string) => new RegExp(`^${src.replace(/[.]/g, '\\.').repla
 
 createServer(async (req, res) => {
   const path = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname);
+  const proxy = config.routes.find(
+    (r) => r.type === 'rewrite' && /^https?:/.test(r.destination) && toRegex(r.source).test(path),
+  );
+  if (proxy) {
+    const chunks: Buffer[] = [];
+    for await (const c of req) chunks.push(c as Buffer);
+    const upstream = await fetch(process.env.NOTIFIER_URL ?? proxy.destination, {
+      method: req.method,
+      headers: {
+        'content-type': String(req.headers['content-type'] ?? 'text/plain'),
+        'user-agent': String(req.headers['user-agent'] ?? ''),
+        ...(req.headers.origin ? { origin: String(req.headers.origin) } : {}),
+      },
+      body: req.method === 'GET' || req.method === 'HEAD' ? undefined : Buffer.concat(chunks),
+    }).catch(() => null);
+    res.writeHead(upstream?.status ?? 502).end(upstream ? await upstream.text() : '');
+    return;
+  }
   for (const r of config.routes) {
     if (r.type === 'redirect' && toRegex(r.source).test(path)) {
       res.writeHead(301, { Location: r.destination }).end();
@@ -59,7 +77,6 @@ createServer(async (req, res) => {
     let value = h.value;
     if (h.name === 'Content-Security-Policy') {
       value = value.replace('; upgrade-insecure-requests', ''); // plain http on localhost
-      if (tracker) value = value.replace("connect-src 'self'", `connect-src 'self' ${tracker}`);
     }
     res.setHeader(h.name, value);
   }
@@ -76,7 +93,9 @@ createServer(async (req, res) => {
       /* try next */
     }
   }
-  const rewrite = config.routes.find((r) => r.type === 'rewrite' && toRegex(r.source).test(path));
+  const rewrite = config.routes.find(
+    (r) => r.type === 'rewrite' && !/^https?:/.test(r.destination) && toRegex(r.source).test(path),
+  );
   if (rewrite) {
     res.writeHead(200, { 'Content-Type': types['.html'] });
     res.end(await readFile(join(root, rewrite.destination)));

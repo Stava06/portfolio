@@ -37,7 +37,7 @@ function allowed(ip) {
     perIp.set(ip, { start: now, count: 1 });
     return true;
   }
-  return ++w.count <= 12;
+  return ++w.count <= 30;
 }
 setInterval(() => {
   const now = Date.now();
@@ -170,7 +170,8 @@ async function handle(note, req) {
 
 createServer((req, res) => {
   const origin = String(req.headers.origin ?? '');
-  const okOrigin = ORIGINS.length === 0 || ORIGINS.includes(origin);
+  // Notes arrive through the site's /api/n rewrite; a proxy may drop Origin, so only a wrong one is refused.
+  const okOrigin = !origin || ORIGINS.length === 0 || ORIGINS.includes(origin);
   if (okOrigin && origin) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');

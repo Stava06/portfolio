@@ -114,7 +114,7 @@ visit notifier (a free web service).
 3. Render lists the two services and asks for `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. Paste them and apply.
 4. Check the two URLs Render gave. If they are not `https://stav-avraham.onrender.com` and
    `https://stav-avraham-visits.onrender.com` (the names may be taken), update `SITE_URL`,
-   `PUBLIC_TRACKER_URL`, `ALLOWED_ORIGINS` and the `connect-src` in the CSP in `render.yaml`, plus
+   `ALLOWED_ORIGINS` and the `/api/n` rewrite destination in `render.yaml`, plus
    `public/robots.txt` and `public/.well-known/security.txt`, then push.
 5. Open the site once with `?notrack` on every device you use (for example
    `https://stav-avraham.onrender.com/?notrack`) so your own visits are not reported. `?track` undoes it.
@@ -149,17 +149,23 @@ whenever the tab is hidden or closed. A random ID in `localStorage` tells new fr
 visitors; no cookies, and no IP address is stored anywhere (the notifier uses it in memory only,
 for rate limiting). Automated browsers, Do Not Track and Global Privacy Control are not reported.
 The footer says so in one line. The country flag appears only if Render passes a country header;
-the time zone always shows. The free notifier sleeps after about 15 minutes idle; the first note
-then wakes it, which takes a few seconds, and the visitor never waits for it.
+the time zone always shows.
+
+**Reliability.** Notes go to the site's own address, `/api/n`, and Render passes them on to the
+notifier, so browsers and blockers do not treat them as a third-party tracker. The arrival note is
+retried (after 3, 10 and 30 seconds) in case the notifier is waking up, and
+`.github/workflows/keep-awake.yml` pings it every 10 minutes so it rarely sleeps. The notifier logs
+one line per note in Render → stav-avraham-visits → Logs (`note arrive …`, `telegram sendMessage
+ok`, or why a note was skipped), with no IP addresses.
 
 **Test locally** (dry run, prints messages instead of sending them):
 
 ```bash
-(cd tracker && PORT=8787 ALLOWED_ORIGINS=http://localhost:4322 node server.mjs)
+(cd tracker && PORT=8787 node server.mjs)
 ```
 
 ```bash
-PUBLIC_TRACKER_URL=http://localhost:8787 npm run build && PUBLIC_TRACKER_URL=http://localhost:8787 npm run preview:headers
+PUBLIC_TRACKER_URL=/api/n npm run build && NOTIFIER_URL=http://localhost:8787/v npm run preview:headers
 ```
 
 ### 3. Verify after deploying

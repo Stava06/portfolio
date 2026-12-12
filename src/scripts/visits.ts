@@ -67,12 +67,29 @@ function optedOut() {
   );
 }
 
+// The arrival note is retried: the free notifier may be waking up, which can take up to a minute.
+const RETRY_MS = [3000, 10000, 30000];
+function deliver(payload: string, attempt = 0) {
+  fetch(ENDPOINT!, {
+    method: 'POST',
+    body: payload,
+    keepalive: true,
+    headers: { 'Content-Type': 'text/plain' },
+  })
+    .then((r) => {
+      if (!r.ok) throw new Error(String(r.status));
+    })
+    .catch(() => {
+      if (attempt < RETRY_MS.length)
+        window.setTimeout(() => deliver(payload, attempt + 1), RETRY_MS[attempt]);
+    });
+}
+
+// Summaries go out as the tab hides or closes, when only a beacon is sure to leave.
 function send(body: object) {
-  const data = new Blob([JSON.stringify(body)], { type: 'text/plain' });
-  const url = `${ENDPOINT!.replace(/\/$/, '')}/v`;
-  if (!navigator.sendBeacon?.(url, data)) {
-    fetch(url, { method: 'POST', body: data, keepalive: true, mode: 'cors' }).catch(() => {});
-  }
+  const payload = JSON.stringify(body);
+  if (!navigator.sendBeacon?.(ENDPOINT!, new Blob([payload], { type: 'text/plain' })))
+    deliver(payload);
 }
 
 function label(a: HTMLAnchorElement): string | null {
@@ -149,14 +166,16 @@ export function initVisits() {
     } catch {
       /* no referrer */
     }
-    send({
-      t: 'arrive',
-      id: visit,
-      n,
-      company,
-      ref,
-      tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
-    });
+    deliver(
+      JSON.stringify({
+        t: 'arrive',
+        id: visit,
+        n,
+        company,
+        ref,
+        tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      }),
+    );
   }
 
   // Sections read: a section counts once a good part of it has been on screen.
