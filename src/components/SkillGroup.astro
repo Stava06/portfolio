@@ -19,12 +19,12 @@ const style = styles[group] ?? { icon: 'server' as IconName, tone: 'blue' };
 
 <div data-tone={style.tone} class="card reveal p-6">
   <div class="flex items-center gap-3">
-    <span class="inline-flex size-10 items-center justify-center rounded-full bg-tone/12 text-tone">
+    <span class="bob inline-flex size-10 items-center justify-center rounded-full bg-tone/12 text-tone">
       <Icon name={style.icon} class="size-[18px]" />
     </span>
     <h3 class="text-base font-semibold">{group}</h3>
   </div>
-  <ul class="mt-4 flex flex-wrap gap-1.5">
+  <ul class="chips mt-4 flex flex-wrap gap-1.5">
     {items.map((s) => (
       <li class="rounded-full bg-surface-2 px-3 py-1 text-[0.82rem] text-fg/75">{s}</li>
     ))}

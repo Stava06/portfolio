@@ -7,6 +7,9 @@ function initThemeToggle() {
     sync();
     btn.addEventListener('click', () => {
       const dark = !root.classList.contains('dark');
+      // Cross-fade the colours for a moment, then drop the class so hovers stay quick.
+      root.classList.add('theme-fade');
+      window.setTimeout(() => root.classList.remove('theme-fade'), 700);
       root.classList.toggle('dark', dark);
       try {
         localStorage.setItem('theme', dark ? 'dark' : 'light');

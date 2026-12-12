@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { profile } from '@/data/profile';
-import { buildGitLog } from '@/lib/gitlog';
+import { buildGitLog, formatRange } from '@/lib/gitlog';
 const { name, headline, summary, location, links } = profile;
 
 // The four newest entries for the soft "recent commits" card (the full graph is in Journey).
@@ -29,11 +29,11 @@ const recent = buildGitLog(profile.timeline).slice(0, 4);
 
       <div class="rise rise-5 mt-10 flex flex-wrap items-center gap-3">
         <a href={links.cv} download="Stav-Avraham-CV.pdf" class="btn btn-primary">
-          <Icon name="download" class="size-4" />
+          <Icon name="download" class="nudge-down size-4" />
           Download CV
         </a>
         <a href="#contact" class="btn btn-ghost">
-          <Icon name="mail" class="size-4" />
+          <Icon name="mail" class="nudge-up size-4" />
           Get in touch
         </a>
         <a
@@ -62,24 +62,33 @@ const recent = buildGitLog(profile.timeline).slice(0, 4);
       </p>
     </div>
 
-    <div aria-hidden="true" class="card rise rise-6 hidden p-6 lg:block">
-      <p class="text-sm font-medium text-muted">Recent commits</p>
-      <ol class="mt-5 space-y-5">
-        {recent.map((c, i) => (
-          <li class="relative flex gap-4" data-tone={c.branch.tone}>
-            <span class="relative mt-1.5 flex flex-col items-center">
-              <span class="size-2.5 rounded-full bg-tone ring-4 ring-tone/15" />
-              {i < recent.length - 1 && <span class="mt-2 h-12 w-px bg-line-strong" />}
-            </span>
-            <span class="min-w-0">
-              <span class="block text-sm leading-snug font-medium">{c.title.split(/[,(]/)[0]}</span>
-              <span class="mt-0.5 block text-xs text-muted">
-                {c.org} · <span class="font-mono">{c.hash}</span>
+    <div aria-hidden="true" class="float hidden lg:block">
+      <div class="card rise rise-6 p-6">
+        <p class="text-sm font-medium text-muted">Recent commits</p>
+        <ol class="commits mt-5">
+          {recent.map((c, i) => (
+            <li
+              class:list={['relative flex gap-4', i < recent.length - 1 && 'pb-6']}
+              data-tone={c.branch.tone}
+            >
+              <span class="relative mt-1.5 flex flex-col items-center">
+                <span class="commit-dot size-2.5 rounded-full bg-tone ring-4 ring-tone/15" />
               </span>
-            </span>
-          </li>
-        ))}
-      </ol>
+              {i < recent.length - 1 && (
+                <span class="commit-line absolute top-[1.4rem] -bottom-1 left-[4.5px] w-px bg-line-strong" />
+              )}
+              <span class="commit-text min-w-0">
+                <span class="block text-sm leading-snug font-medium">
+                  {c.title.split(/[,(]/)[0]}
+                </span>
+                <span class="mt-0.5 block text-xs text-muted">
+                  {c.org} · {formatRange(c)}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   </div>
 </section>

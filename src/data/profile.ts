@@ -147,7 +147,7 @@ export const profile: Profile = {
         'Data structures, algorithms, OOP, databases (SQL), operating systems, computational complexity and software development methodologies.',
     },
     {
-      title: 'Village Leadership Team Member',
+      title: 'Student Village Leadership Team Member',
       org: 'Ayalim Association',
       // TODO(owner): optional — add the village/city, e.g. location: 'Village name, Negev'.
       start: 2022,

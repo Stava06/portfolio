@@ -26,30 +26,29 @@ const used = Object.values(branches).filter((b) => commits.some((c) => c.branch.
 
   <ol class="mt-8">
     {commits.map((c) => (
-      <li class="reveal grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 sm:gap-x-6">
+      <li class="reveal commit grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 sm:gap-x-6">
         <!-- graph: one column per branch lane -->
         <div aria-hidden="true" class="flex">
           {c.cells.map((cell) => (
             <span data-tone={cell.tone} class="relative w-3.5 sm:w-5">
               {cell.up && (
-                <span class="absolute top-0 left-1/2 h-[1.4rem] w-0.5 -translate-x-1/2 bg-tone/60" />
+                <span class="g-line g-up absolute top-0 left-1/2 h-[1.4rem] w-0.5 -translate-x-1/2 bg-tone/60" />
               )}
               {cell.down && (
-                <span class="absolute top-[1.4rem] bottom-0 left-1/2 w-0.5 -translate-x-1/2 bg-tone/60" />
+                <span class="g-line g-down absolute top-[1.4rem] bottom-0 left-1/2 w-0.5 -translate-x-1/2 bg-tone/60" />
               )}
               {cell.node && (
-                <span class="absolute top-[1.4rem] left-1/2 size-3 -translate-1/2 rounded-full border-2 border-tone bg-bg sm:size-3.5" />
+                <span class="g-dot absolute top-[1.4rem] left-1/2 size-3 -translate-1/2 rounded-full border-2 border-tone bg-bg sm:size-3.5" />
               )}
               {cell.head && (
-                <span class="absolute top-[1.4rem] left-1/2 size-1.5 -translate-1/2 rounded-full bg-tone" />
+                <span class="g-dot absolute top-[1.4rem] left-1/2 size-1.5 -translate-1/2 rounded-full bg-tone" />
               )}
             </span>
           ))}
         </div>
 
-        <div data-tone={c.branch.tone} class="min-w-0 py-3 pb-7">
-          <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs leading-5">
-            <span class="text-tone">{c.hash}</span>
+        <div data-tone={c.branch.tone} class="g-text min-w-0 py-3 pb-7">
+          <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-5">
             {c.label && (
               <span class="rounded-full border border-tone/40 px-2 text-[0.68rem] text-tone">
                 {c.label}
