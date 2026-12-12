@@ -53,10 +53,12 @@ jobs:
       - name: Check links in the built site
         uses: lycheeverse/lychee-action@v2
         with:
-          # LinkedIn blocks bots (999), so it is excluded; everything else must resolve.
+          # LinkedIn blocks bots (999), and the site's own URL (canonical and og tags) only resolves
+          # after deploying, so both are excluded; everything else must resolve.
           args: >-
             --root-dir ${{ github.workspace }}/dist
             --exclude linkedin.com
+            --exclude 'stav-avraham\.onrender\.com'
             --no-progress
             'dist/**/*.html'
           fail: true
