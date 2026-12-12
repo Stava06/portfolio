@@ -2,13 +2,22 @@
 import { profile } from '@/data/profile';
 
 const year = new Date().getFullYear();
+const counted = Boolean(import.meta.env.PUBLIC_TRACKER_URL);
 ---
 
 <footer class="border-t border-line">
   <div class="mx-auto flex max-w-5xl flex-col gap-2 px-5 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
-    <p>
-      © {year} {profile.name}
-    </p>
+    <div>
+      <p>
+        © {year} {profile.name}
+      </p>
+      {counted && (
+        <p class="mt-1 text-xs">
+          Visits are counted anonymously: no cookies, no IP addresses kept. Do Not Track is
+          respected.
+        </p>
+      )}
+    </div>
     <p>
       Built with Astro ·
       <a

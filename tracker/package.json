@@ -1,0 +1,12 @@
+{
+  "name": "stav-portfolio-visits",
+  "private": true,
+  "type": "module",
+  "description": "Receives anonymous visit notes from the portfolio and posts them to Telegram. No dependencies.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

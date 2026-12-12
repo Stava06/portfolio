@@ -3,8 +3,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// TODO(owner): set SITE_URL (or change the fallback) once the Vercel URL / custom domain is known.
-const site = process.env.SITE_URL ?? 'https://stav-avraham.vercel.app';
+// TODO(owner): set SITE_URL (render.yaml does) if the Render URL or a custom domain differs.
+const site = process.env.SITE_URL ?? 'https://stav-avraham.onrender.com';
 
 export default defineConfig({
   site,

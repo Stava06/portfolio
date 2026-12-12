@@ -3,4 +3,4 @@ Contact: mailto:stavraham2@gmail.com
 Expires: 2027-12-01T00:00:00.000Z
 Preferred-Languages: en, he
 # TODO(owner): update Canonical once the final domain is known.
-Canonical: https://stav-avraham.vercel.app/.well-known/security.txt
+Canonical: https://stav-avraham.onrender.com/.well-known/security.txt

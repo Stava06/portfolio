@@ -15,7 +15,7 @@ npm install
 npm run dev            # http://localhost:4321 with hot reload
 npm run build          # static site in dist/
 npm run preview        # serve dist/ (Astro preview, no security headers)
-npm run preview:headers  # serve dist/ with the exact headers + redirects from vercel.json (port 4322)
+npm run preview:headers  # serve dist/ with the exact headers + redirects from render.yaml (port 4322)
 ```
 
 Quality checks (CI runs the same ones):
@@ -42,11 +42,14 @@ src/
   layouts/                 BaseLayout (SEO, JSON-LD, theme), ArticleLayout (Markdown pages)
   pages/                   index, 404, cv (→ /cv.pdf), projects/[slug], writing/[slug]
   scripts/main.ts          the only client JS: theme toggle, scroll reveal, email de-obfuscation
+  scripts/visits.ts        anonymous visit notes for the owner's Telegram (off unless PUBLIC_TRACKER_URL is set)
+tracker/
+  server.mjs               the visit notifier: a dependency-free Node service that posts to Telegram
 public/
   cv.pdf, og-image.png, favicon.svg, robots.txt, theme-init.js, .well-known/security.txt
 scripts/
   generate-og.ts           builds og-image.png from profile.ts with sharp
-  serve-with-headers.ts    local server that applies vercel.json headers (to test the CSP)
+  serve-with-headers.ts    local server that applies render.yaml headers (to test the CSP)
 ```
 
 **Data-driven, hide-when-empty sections.** The homepage reads `profile.ts` and the content
@@ -80,7 +83,7 @@ The site is part of the portfolio, so it is locked down like a production app:
 | Supply chain            | Dependabot (npm + GitHub Actions), `npm audit` in CI, `package-lock.json` committed                                                                                                                                                                                                                                                                                                  |
 | Secrets                 | None in the repo; `.env*` ignored; `.env.example` documents future variables                                                                                                                                                                                                                                                                                                         |
 
-All headers live in [`vercel.json`](vercel.json). Test them locally with `npm run build && npm run preview:headers`.
+All headers live in [`render.yaml`](render.yaml). Test them locally with `npm run build && npm run preview:headers`.
 
 ## CI
 
@@ -90,30 +93,79 @@ All headers live in [`vercel.json`](vercel.json). Test them locally with `npm ru
 2. **links**: [lychee](https://github.com/lycheeverse/lychee) over the built HTML (LinkedIn excluded because it returns 999 to bots)
 3. **lighthouse**: Lighthouse CI on mobile; fails below 95 in any category
 
-## Deploying to Vercel
+## Deploying to Render (free)
 
-The site is not deployed yet. When you're ready:
+The site is not deployed yet. [`render.yaml`](render.yaml) is a Render Blueprint that sets up two
+free services in one go: the site (a static site on Render's CDN, which never sleeps) and the
+visit notifier (a free web service).
 
-1. Push this repo to GitHub (e.g. `github.com/Stava06/portfolio`).
-2. On [vercel.com](https://vercel.com), sign in with GitHub, then **Add New → Project → Import** the repo.
-3. Vercel detects Astro. Confirm:
-   - **Build command:** `npm run build`
-   - **Output directory:** `dist`
-   - **Install command:** `npm install` (default)
-4. **Environment variables:** add `SITE_URL` = your final URL (e.g. `https://stav-avraham.vercel.app` or your custom domain). It sets canonical URLs, the sitemap and Open Graph links.
-5. Deploy. Every PR gets a preview URL automatically.
-6. **Custom domain (optional):** Project → Settings → Domains → add the domain and set the DNS records Vercel shows you. Then update `SITE_URL`, `public/robots.txt` and the `Canonical` line in `public/.well-known/security.txt`, and redeploy.
-7. **Verify after deploying:**
-   - `curl -sI https://<your-domain>/ | grep -iE 'content-security|strict-transport|x-frame|referrer|permissions'`
-   - https://securityheaders.com/?q=https://your-domain (target **A+**)
-   - https://developer.mozilla.org/en-US/observatory (target **A**)
-   - `https://<your-domain>/cv` should redirect to `/cv.pdf`
-   - Open DevTools → Console on the homepage and check that there are no CSP violations
-   - Only after HSTS has worked for a while: consider submitting the domain to hstspreload.org
+### 1. Make the Telegram bot (2 minutes, in the Telegram app)
+
+1. Open a chat with **@BotFather**, send `/newbot`, pick a name and a username. It replies with a
+   **bot token**. Treat it like a password: it goes into Render only, never into the repo or a chat.
+2. Open a chat with your new bot and send it any message (a bot cannot write to you first).
+3. In a browser, open `https://api.telegram.org/bot<TOKEN>/getUpdates` and find
+   `"chat":{"id":123456789` in the reply. That number is your **chat id**.
+
+### 2. Deploy
+
+1. Push this repo to GitHub.
+2. On [render.com](https://render.com), sign in with GitHub, then **New → Blueprint** and pick the repo.
+3. Render lists the two services and asks for `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. Paste them and apply.
+4. Check the two URLs Render gave. If they are not `https://stav-avraham.onrender.com` and
+   `https://stav-avraham-visits.onrender.com` (the names may be taken), update `SITE_URL`,
+   `PUBLIC_TRACKER_URL`, `ALLOWED_ORIGINS` and the `connect-src` in the CSP in `render.yaml`, plus
+   `public/robots.txt` and `public/.well-known/security.txt`, then push.
+5. Open the site once with `?notrack` on every device you use (for example
+   `https://stav-avraham.onrender.com/?notrack`) so your own visits are not reported. `?track` undoes it.
+
+### What a Telegram message looks like
+
+One message per visit, edited as the visitor reads:
+
+```
+👋 New visitor                      (or: 🔁 Returning visitor · visit #3)
+📍 🇮🇱 IL · Asia/Jerusalem
+💻 desktop · Chrome on Windows
+↪️ linkedin.com                      (direct link: email, chat or typed)
+⏱ 2m 14s on the site
+👀 read: About me, Skills, Journey, Contact
+📂 opened: Software Engineer, Backend & Integrations (CTO Office)
+🔗 clicked: GitHub profile, LinkedIn
+```
+
+**How it works.** `src/scripts/visits.ts` sends one note when a visit starts and a summary
+whenever the tab is hidden or closed. A random ID in `localStorage` tells new from returning
+visitors; no cookies, and no IP address is stored anywhere (the notifier uses it in memory only,
+for rate limiting). Automated browsers, Do Not Track and Global Privacy Control are not reported.
+The footer says so in one line. The country flag appears only if Render passes a country header;
+the time zone always shows. The free notifier sleeps after about 15 minutes idle; the first note
+then wakes it, which takes a few seconds, and the visitor never waits for it.
+
+**Test locally** (dry run, prints messages instead of sending them):
+
+```bash
+(cd tracker && PORT=8787 ALLOWED_ORIGINS=http://localhost:4322 node server.mjs)
+```
+
+```bash
+PUBLIC_TRACKER_URL=http://localhost:8787 npm run build && PUBLIC_TRACKER_URL=http://localhost:8787 npm run preview:headers
+```
+
+### 3. Verify after deploying
+
+- `curl -sI https://<your-domain>/ | grep -iE 'content-security|strict-transport|x-frame|referrer|permissions'`
+- https://securityheaders.com/?q=https://your-domain (target **A+**)
+- `https://<your-domain>/cv` should lead to `/cv.pdf`
+- Open DevTools → Console on the homepage and check that there are no CSP violations
+- Open the site in a private window (no `?notrack`) and check that a Telegram message arrives
+
+**Custom domain (optional):** Render → the static site → Settings → Custom Domains, set the DNS
+records it shows, then update the URLs listed in step 2.4 and push.
 
 ## Phase 2 (not built yet)
 
-- Contact form: one Vercel serverless function (`@astrojs/vercel`) with Zod validation and length
+- Contact form: a small endpoint on the notifier service with Zod validation and length
   limits, a honeypot field, per-IP rate limiting, and Resend for delivery (`RESEND_API_KEY` env var).
   It will return generic errors only. CSP `form-action`/`connect-src` stay `'self'`.
 - Hebrew version at `/he` (`dir="rtl"`): the content is already isolated in `profile.ts`, so it

@@ -32,7 +32,7 @@ jobs:
       - name: No inline scripts/styles in output (keeps the strict CSP valid)
         run: |
           if grep -rEl '<script>|<script type="module">|<style|style="' dist --include=*.html; then
-            echo "Inline script/style found — this would be blocked by the CSP in vercel.json"; exit 1
+            echo "Inline script/style found — this would be blocked by the CSP in render.yaml"; exit 1
           fi
       - uses: actions/upload-artifact@v4
         with:

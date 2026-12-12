@@ -1,6 +1,6 @@
 ---
-// /cv → /cv.pdf. On Vercel the redirect in vercel.json answers first (HTTP 308);
-// this page is the fallback for `npm run preview` and other static hosts.
+// /cv → /cv.pdf. A static redirect page, so it works on Render and any static host;
+// render.yaml also redirects /resume.
 import { profile } from '@/data/profile';
 const target = profile.links.cv;
 ---
