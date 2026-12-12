@@ -76,6 +76,12 @@ createServer(async (req, res) => {
       /* try next */
     }
   }
+  const rewrite = config.routes.find((r) => r.type === 'rewrite' && toRegex(r.source).test(path));
+  if (rewrite) {
+    res.writeHead(200, { 'Content-Type': types['.html'] });
+    res.end(await readFile(join(root, rewrite.destination)));
+    return;
+  }
   res
     .writeHead(404, { 'Content-Type': types['.html'] })
     .end(await readFile(join(root, '404.html')));

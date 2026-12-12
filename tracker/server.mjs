@@ -107,7 +107,7 @@ function compose(arrive, last, req) {
   const where = [cc && cc !== 'XX' ? `${flag(cc)} ${cc}` : '', clean(arrive.tz, 40)]
     .filter(Boolean)
     .join(' · ');
-  const lines = [head];
+  const lines = [head, `🏢 ${clean(arrive.company, 80) || 'none'}`];
   if (where) lines.push(`📍 ${where}`);
   lines.push(`💻 ${device(String(req.headers['user-agent'] ?? ''))}`);
   lines.push(`↪️ ${clean(arrive.ref, 60) || 'direct link (email, chat or typed)'}`);

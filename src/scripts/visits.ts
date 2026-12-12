@@ -87,8 +87,36 @@ function label(a: HTMLAnchorElement): string | null {
   return null;
 }
 
+// Per-application links: /wix or /check-point serve the homepage (render.yaml rewrite). Read the
+// company from the path, then tidy the address bar back to / so in-page links keep working.
+function companyFromPath(): string {
+  const m = location.pathname.match(/^\/([^/.]{1,80})\/?$/);
+  if (!m || !document.getElementById('top')) return '';
+  let name = m[1];
+  try {
+    name = decodeURIComponent(name);
+  } catch {
+    /* keep it as typed */
+  }
+  history.replaceState(history.state, '', `/${location.search}${location.hash}`);
+  return name
+    .replace(/[-_+]+/g, ' ')
+    .trim()
+    .slice(0, 60);
+}
+
 export function initVisits() {
+  const fromLink = companyFromPath();
   if (!ENDPOINT || optedOut()) return;
+
+  // The company for this visit: from its link, or remembered from an earlier link.
+  if (fromLink) {
+    session.set('v-company', fromLink);
+    store.set('v-company', fromLink);
+  }
+  const remembered = store.get('v-company');
+  const company =
+    session.get('v-company') || (remembered ? `${remembered} (from an earlier link)` : '');
 
   // Visitor: new or returning (counted once per visit, not per page or reload).
   let vid = store.get('v-id');
@@ -125,6 +153,7 @@ export function initVisits() {
       t: 'arrive',
       id: visit,
       n,
+      company,
       ref,
       tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
     });
@@ -178,7 +207,7 @@ export function initVisits() {
     const body = JSON.stringify(sum);
     if (body === lastSent) return;
     lastSent = body;
-    send({ t: 'update', id: visit, n, ...sum, secs: Math.round(sum.secs) });
+    send({ t: 'update', id: visit, n, company, ...sum, secs: Math.round(sum.secs) });
   };
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') flush();

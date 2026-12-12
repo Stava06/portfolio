@@ -119,12 +119,22 @@ visit notifier (a free web service).
 5. Open the site once with `?notrack` on every device you use (for example
    `https://stav-avraham.onrender.com/?notrack`) so your own visits are not reported. `?track` undoes it.
 
+### One link per application
+
+Send each company its own link: `https://stav-avraham.onrender.com/<company>`, for example
+`/wix` or `/check-point` (hyphens become spaces). It opens the normal homepage, tidies the address
+bar back to `/`, and the Telegram message shows `🏢 check point`. A plain link shows `🏢 none`; a
+later visit from the same browser without a company shows the earlier one, marked
+`(from an earlier link)`. Any path that is not a real page works, so nothing needs to be set up
+per company.
+
 ### What a Telegram message looks like
 
 One message per visit, edited as the visitor reads:
 
 ```
 👋 New visitor                      (or: 🔁 Returning visitor · visit #3)
+🏢 check point                       (or: none)
 📍 🇮🇱 IL · Asia/Jerusalem
 💻 desktop · Chrome on Windows
 ↪️ linkedin.com                      (direct link: email, chat or typed)

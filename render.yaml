@@ -17,6 +17,12 @@ services:
       - type: redirect
         source: /resume
         destination: /cv.pdf
+      # Per-application links (/wix, /check-point) show the homepage; the page reads the company
+      # from the path for the visit message. Existing files are served first, so this only
+      # catches paths that do not exist.
+      - type: rewrite
+        source: /*
+        destination: /index.html
     headers:
       - path: /*
         name: Content-Security-Policy
