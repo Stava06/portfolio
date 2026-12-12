@@ -34,7 +34,7 @@ jobs:
           if grep -rEl '<script>|<script type="module">|<style|style="' dist --include=*.html; then
             echo "Inline script/style found — this would be blocked by the CSP in render.yaml"; exit 1
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist
