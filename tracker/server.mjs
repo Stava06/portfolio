@@ -139,6 +139,7 @@ async function telegram(method, body) {
   });
   const json = await res.json().catch(() => ({ ok: false }));
   if (!json.ok) console.error(`telegram ${method} failed`, json.description ?? res.status);
+  else console.log(`telegram ${method} ok`);
   return json;
 }
 
@@ -192,13 +193,25 @@ createServer((req, res) => {
     const ip = String(req.headers['x-forwarded-for'] ?? req.socket.remoteAddress ?? '')
       .split(',')[0]
       .trim();
-    if (!okOrigin || BOT_UA.test(String(req.headers['user-agent'] ?? '')) || !allowed(ip)) return;
+    // One log line per note (no IP), so Render's Logs show where a visit went.
+    const ua = String(req.headers['user-agent'] ?? '');
+    const skip = !okOrigin
+      ? `origin not allowed (${clean(origin, 60) || 'none'})`
+      : BOT_UA.test(ua)
+        ? `automated browser (${clean(ua, 60)})`
+        : !allowed(ip)
+          ? 'rate limited'
+          : '';
+    if (skip) return console.log(`note skipped: ${skip}`);
     let note;
     try {
       note = JSON.parse(Buffer.concat(chunks).toString('utf8'));
     } catch {
-      return;
+      return console.log('note skipped: not JSON');
     }
+    console.log(
+      `note ${clean(note.t, 10)} visit=${clean(note.id, 8)} n=${Number(note.n) || 0} company=${clean(note.company, 40) || 'none'}`,
+    );
     handle(note, req).catch((e) => console.error('visit failed', e.message));
   });
 }).listen(PORT, () =>
