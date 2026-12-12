@@ -9,9 +9,6 @@ import GitGraph from '@/components/GitGraph.astro';
 import ProjectCard from '@/components/ProjectCard.astro';
 import Contact from '@/components/Contact.astro';
 import Footer from '@/components/Footer.astro';
-import Explorer from '@/components/Explorer.astro';
-import TabBar from '@/components/TabBar.astro';
-import StatusBar from '@/components/StatusBar.astro';
 import { profile } from '@/data/profile';
 
 const visible = ({ data }: { data: { draft: boolean } }) => import.meta.env.DEV || !data.draft;
@@ -41,102 +38,95 @@ const fmtDate = (d: Date) =>
 ---
 
 <BaseLayout>
-  <div class="lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
-    <Explorer ids={sections.map((s) => s.id)} />
-    <div class="min-w-0 lg:pb-7">
-      <Nav links={sections.map((s) => ({ href: `/#${s.id}`, label: s.label }))} desktopHidden />
-      <TabBar ids={sections.map((s) => s.id)} />
-      <main id="main" class="mx-auto max-w-5xl px-5 sm:px-8 lg:mx-0 lg:max-w-6xl lg:px-14">
-        <Hero />
+  <Nav links={sections.map((s) => ({ href: `/#${s.id}`, label: s.label }))} />
+  <main id="main" class="mx-auto max-w-5xl px-5 sm:px-8">
+    <Hero />
 
-        {has('about') && (
-          <Section id="about" title="About me">
-            <div class="max-w-3xl space-y-5 text-base leading-relaxed text-muted sm:text-lg">
-              {profile.about.map((p, i) => (
-                <p class:list={[i === 0 && 'text-fg']}>{p}</p>
-              ))}
-            </div>
-          </Section>
-        )}
+    {has('about') && (
+      <Section id="about" title="About me">
+        <div class="max-w-3xl space-y-5 text-base leading-relaxed text-muted sm:text-lg">
+          {profile.about.map((p, i) => (
+            <p class:list={[i === 0 && 'text-fg']}>{p}</p>
+          ))}
+        </div>
+      </Section>
+    )}
 
-        {has('skills') && (
-          <Section id="skills" title="Skills">
-            <div class="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {profile.skills.map((g) => (
-                <SkillGroup group={g.group} items={g.items} />
-              ))}
-            </div>
-          </Section>
-        )}
+    {has('skills') && (
+      <Section id="skills" title="Skills">
+        <div class="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {profile.skills.map((g) => (
+            <SkillGroup group={g.group} items={g.items} />
+          ))}
+        </div>
+      </Section>
+    )}
 
-        {has('journey') && (
-          <Section id="journey" title="Journey">
-            <GitGraph items={profile.timeline} />
-          </Section>
-        )}
+    {has('journey') && (
+      <Section id="journey" title="Journey">
+        <GitGraph items={profile.timeline} />
+      </Section>
+    )}
 
-        {has('projects') && (
-          <Section id="projects" title="Projects">
-            <div class="stagger grid gap-4 sm:grid-cols-2">
-              {projects.map((p) => (
-                <ProjectCard project={p} />
-              ))}
-            </div>
-          </Section>
-        )}
+    {has('projects') && (
+      <Section id="projects" title="Projects">
+        <div class="stagger grid gap-4 sm:grid-cols-2">
+          {projects.map((p) => (
+            <ProjectCard project={p} />
+          ))}
+        </div>
+      </Section>
+    )}
 
-        {has('writing') && (
-          <Section id="writing" title="Writing">
-            <ul class="divide-y divide-line border-y border-line">
-              {posts.map((p) => (
-                <li class="py-4">
-                  <a href={`/writing/${p.id}/`} class="group block">
-                    <p class="font-mono text-xs text-muted">
-                      <time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time>
-                    </p>
-                    <h3 class="mt-1 font-semibold group-hover:text-accent">{p.data.title}</h3>
-                    <p class="mt-1 text-sm text-muted">{p.data.summary}</p>
+    {has('writing') && (
+      <Section id="writing" title="Writing">
+        <ul class="divide-y divide-line border-y border-line">
+          {posts.map((p) => (
+            <li class="py-4">
+              <a href={`/writing/${p.id}/`} class="group block">
+                <p class="text-xs text-muted">
+                  <time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time>
+                </p>
+                <h3 class="mt-1 font-semibold group-hover:text-accent">{p.data.title}</h3>
+                <p class="mt-1 text-sm text-muted">{p.data.summary}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    )}
+
+    {has('certifications') && (
+      <Section id="certifications" title="Certifications">
+        <ul class="grid gap-3 sm:grid-cols-2">
+          {certifications.map((c) => (
+            <li class="card p-4">
+              <p class="font-semibold">
+                {c.url ? (
+                  <a
+                    href={c.url}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    class="hover:text-accent"
+                  >
+                    {c.name}
                   </a>
-                </li>
-              ))}
-            </ul>
-          </Section>
-        )}
+                ) : (
+                  c.name
+                )}
+              </p>
+              <p class="text-sm text-muted">
+                {c.issuer} · {c.year}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    )}
 
-        {has('certifications') && (
-          <Section id="certifications" title="Certifications">
-            <ul class="grid gap-3 sm:grid-cols-2">
-              {certifications.map((c) => (
-                <li class="card p-4">
-                  <p class="font-semibold">
-                    {c.url ? (
-                      <a
-                        href={c.url}
-                        rel="noopener noreferrer"
-                        target="_blank"
-                        class="hover:text-accent"
-                      >
-                        {c.name}
-                      </a>
-                    ) : (
-                      c.name
-                    )}
-                  </p>
-                  <p class="text-sm text-muted">
-                    {c.issuer} · {c.year}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </Section>
-        )}
-
-        <Section id="contact" title="Contact">
-          <Contact />
-        </Section>
-      </main>
-      <Footer editor />
-    </div>
-  </div>
-  <StatusBar />
+    <Section id="contact" title="Contact">
+      <Contact />
+    </Section>
+  </main>
+  <Footer />
 </BaseLayout>

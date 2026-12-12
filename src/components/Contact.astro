@@ -1,58 +1,69 @@
 ---
 import EmailLink from './EmailLink.astro';
+import Icon from './Icon.astro';
 import { profile } from '@/data/profile';
 const { links } = profile;
-const key = 'inline-block w-20 shrink-0 text-[var(--c-violet)]';
-const val = 'break-all text-[var(--c-teal)] underline-offset-4 hover:underline';
+const row =
+  'group flex items-center gap-4 rounded-2xl px-4 py-3.5 transition-colors duration-500 hover:bg-surface-2';
+const icon =
+  'flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent';
 ---
 
-<div class="card overflow-hidden">
-  <div class="flex items-center gap-1.5 border-b border-line px-4 py-2.5" aria-hidden="true">
-    <span class="size-2.5 rounded-full bg-[#ff5f57]/80"></span>
-    <span class="size-2.5 rounded-full bg-[#febc2e]/80"></span>
-    <span class="size-2.5 rounded-full bg-[#28c840]/80"></span>
-    <span class="ml-3 font-mono text-xs text-muted">contact.sh</span>
+<div class="card grid gap-10 p-8 sm:p-10 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+  <div>
+    <p class="text-2xl leading-snug font-semibold sm:text-3xl">
+      Open to Backend, AI, Security and Full Stack roles.
+    </p>
+    <p class="mt-4 text-muted sm:text-lg">Email is the fastest way to reach me.</p>
   </div>
-  <div class="p-6 font-mono text-sm leading-7 sm:p-8 sm:text-[0.95rem]">
-    <p class="text-muted">
-      # Open to Backend, AI, Security and Full Stack roles.
-      <br /># Email is the fastest way to reach me.
-    </p>
-    <p class="mt-4">
-      <span aria-hidden="true" class="text-[var(--c-teal)]">
-        $
-      </span>{' '}
-      ./contact.sh
-    </p>
-    <ul class="mt-2 space-y-1">
-      <li class="flex">
-        <span class={key}>email</span>
-        <EmailLink email={links.email} class={val} showAddress>
-          <span class="sr-only">Email: </span>
-        </EmailLink>
-      </li>
-      <li class="flex">
-        <span class={key}>linkedin</span>
-        <a href={links.linkedin} rel="noopener noreferrer me" target="_blank" class={val}>
-          in/stav-avraham06<span class="sr-only"> (LinkedIn, opens in a new tab)</span>
-        </a>
-      </li>
-      <li class="flex">
-        <span class={key}>github</span>
-        <a href={links.github} rel="noopener noreferrer me" target="_blank" class={val}>
-          github.com/Stava06<span class="sr-only"> (opens in a new tab)</span>
-        </a>
-      </li>
-      <li class="flex">
-        <span class={key}>cv</span>
-        <a href={links.cv} download="Stav-Avraham-CV.pdf" class={val}>
-          cv.pdf ↓
-        </a>
-      </li>
-    </ul>
-    <p class="mt-4" aria-hidden="true">
-      <span class="text-[var(--c-teal)]">$</span>
-      <span class="caret ml-1 inline-block h-4 w-2 translate-y-0.5 bg-fg/70"></span>
-    </p>
-  </div>
+  <ul class="grid gap-1">
+    <li>
+      <EmailLink email={links.email} class={row}>
+        <span class={icon}>
+          <Icon name="mail" class="size-[1.1rem]" />
+        </span>
+        <span class="min-w-0">
+          <span class="block text-sm text-muted">Email</span>
+          <span class="block break-all font-medium" data-email-text>
+            {links.email.split('@')[0]} [at] {links.email.split('@')[1]?.replace(/\./g, ' [dot] ')}
+          </span>
+        </span>
+      </EmailLink>
+    </li>
+    <li>
+      <a href={links.linkedin} rel="noopener noreferrer me" target="_blank" class={row}>
+        <span class={icon}>
+          <Icon name="linkedin" class="size-[1.1rem]" />
+        </span>
+        <span>
+          <span class="block text-sm text-muted">LinkedIn</span>
+          <span class="block font-medium">in/stav-avraham06</span>
+          <span class="sr-only"> (opens in a new tab)</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a href={links.github} rel="noopener noreferrer me" target="_blank" class={row}>
+        <span class={icon}>
+          <Icon name="github" class="size-[1.1rem]" />
+        </span>
+        <span>
+          <span class="block text-sm text-muted">GitHub</span>
+          <span class="block font-medium">github.com/Stava06</span>
+          <span class="sr-only"> (opens in a new tab)</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a href={links.cv} download="Stav-Avraham-CV.pdf" class={row}>
+        <span class={icon}>
+          <Icon name="download" class="size-[1.1rem]" />
+        </span>
+        <span>
+          <span class="block text-sm text-muted">CV</span>
+          <span class="block font-medium">Download the PDF</span>
+        </span>
+      </a>
+    </li>
+  </ul>
 </div>

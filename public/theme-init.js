@@ -9,8 +9,7 @@
   } catch {
     /* storage blocked */
   }
-  var prefersLight =
-    window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-  var theme = stored === 'light' || stored === 'dark' ? stored : prefersLight ? 'light' : 'dark';
+  // Light is the default look; dark only when the visitor picked it with the toggle.
+  var theme = stored === 'dark' ? 'dark' : 'light';
   d.classList.toggle('dark', theme === 'dark');
 })();

@@ -4,57 +4,44 @@ import { profile } from '@/data/profile';
 import { buildGitLog } from '@/lib/gitlog';
 const { name, headline, summary, location, links } = profile;
 
-// The five newest "commits" for the decorative terminal (full graph is in the Journey section).
-const log = buildGitLog(profile.timeline)
-  .slice(0, 5)
-  .map((c) => ({ ...c, short: c.title.length > 30 ? `${c.title.slice(0, 29)}…` : c.title }));
+// The four newest entries for the soft "recent commits" card (the full graph is in Journey).
+const recent = buildGitLog(profile.timeline).slice(0, 4);
 ---
 
-<section id="top" aria-labelledby="hero-name" class="relative pt-16 pb-16 sm:pt-24 sm:pb-20">
-  <div class="grid items-center gap-12 xl:grid-cols-[1fr_22rem] lg:grid-cols-[1fr_20rem]">
+<section id="top" aria-labelledby="hero-name" class="relative pt-16 pb-16 sm:pt-28 sm:pb-24">
+  <div class="grid items-center gap-14 lg:grid-cols-[1fr_22rem]">
     <div>
-      <p class="rise rise-1 inline-flex font-mono items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs text-muted">
-        <span aria-hidden="true" class="ping relative size-1.5 rounded-full bg-emerald-500"></span>
+      <p class="rise rise-1 inline-flex items-center gap-2 rounded-full bg-accent-soft px-3.5 py-1.5 text-sm text-accent">
+        <span aria-hidden="true" class="ping relative size-1.5 rounded-full bg-accent"></span>
         Open to new roles
       </p>
 
-      <p class="rise rise-2 mt-8 font-mono text-sm text-muted">// hello, world. I'm</p>
       <h1
         id="hero-name"
-        class="rise rise-2 mt-2 text-4xl font-semibold sm:text-[3.4rem] sm:leading-tight"
+        class="rise rise-2 mt-7 text-[2.6rem] leading-[1.05] font-semibold sm:text-6xl"
       >
         {name}
       </h1>
-      <p class="rise rise-3 mt-4 font-mono text-lg text-fg/90 sm:text-xl">
-        <span aria-hidden="true" class="text-[var(--c-teal)]">
-          ❯{' '}
-        </span>
-        {headline}
-        <span
-          aria-hidden="true"
-          class="caret ml-1 inline-block h-5 w-2 translate-y-1 bg-[var(--c-violet)]/80"
-        ></span>
-      </p>
-      <p class="rise rise-4 mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+      <p class="rise rise-3 mt-4 text-xl text-fg/80 sm:text-2xl">{headline}</p>
+      <p class="rise rise-4 mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
         {summary}
       </p>
 
-      <div class="rise rise-5 mt-9 flex flex-wrap items-center gap-3">
-        <a href={links.cv} download="Stav-Avraham-CV.pdf" class="btn btn-primary font-mono text-sm">
+      <div class="rise rise-5 mt-10 flex flex-wrap items-center gap-3">
+        <a href={links.cv} download="Stav-Avraham-CV.pdf" class="btn btn-primary">
           <Icon name="download" class="size-4" />
           Download CV
         </a>
-        <a href="#contact" class="btn btn-ghost font-mono text-sm">
+        <a href="#contact" class="btn btn-ghost">
           <Icon name="mail" class="size-4" />
           Get in touch
         </a>
-        <span class="mx-1 hidden h-6 w-px bg-line sm:block" aria-hidden="true"></span>
         <a
           href={links.github}
           rel="noopener noreferrer me"
           target="_blank"
           aria-label="GitHub (opens in a new tab)"
-          class="btn btn-ghost w-11 justify-center px-0 text-muted hover:text-fg"
+          class="btn btn-ghost w-[2.875rem] justify-center px-0 text-muted hover:text-fg"
         >
           <Icon name="github" class="size-5" />
         </a>
@@ -63,7 +50,7 @@ const log = buildGitLog(profile.timeline)
           rel="noopener noreferrer me"
           target="_blank"
           aria-label="LinkedIn (opens in a new tab)"
-          class="btn btn-ghost w-11 justify-center px-0 text-muted hover:text-fg"
+          class="btn btn-ghost w-[2.875rem] justify-center px-0 text-muted hover:text-fg"
         >
           <Icon name="linkedin" class="size-5" />
         </a>
@@ -75,30 +62,24 @@ const log = buildGitLog(profile.timeline)
       </p>
     </div>
 
-    <div aria-hidden="true" class="card rise rise-6 hidden overflow-hidden lg:block">
-      <div class="flex items-center gap-1.5 border-b border-line px-4 py-2.5">
-        <span class="size-2.5 rounded-full bg-[#ff5f57]/80"></span>
-        <span class="size-2.5 rounded-full bg-[#febc2e]/80"></span>
-        <span class="size-2.5 rounded-full bg-[#28c840]/80"></span>
-        <span class="ml-2 font-mono text-xs text-muted">~/stav-avraham</span>
-      </div>
-      <div class="code px-4 py-4 font-mono text-[0.76rem] leading-6">
-        <span class="cl">
-          <span class="text-[var(--c-teal)]">$</span> git log --oneline -5
-        </span>
-        {log.map((c) => (
-          <span class="cl" data-tone={c.branch.tone}>
-            <span class="text-tone">{c.hash}</span>{' '}
-            {c.label && <span class="text-[var(--c-amber)]">({c.label}) </span>}
-            <span class="text-tone">{c.branch.type}:</span>{' '}
-            <span class="text-fg/85">{c.short}</span>
-          </span>
+    <div aria-hidden="true" class="card rise rise-6 hidden p-6 lg:block">
+      <p class="text-sm font-medium text-muted">Recent commits</p>
+      <ol class="mt-5 space-y-5">
+        {recent.map((c, i) => (
+          <li class="relative flex gap-4" data-tone={c.branch.tone}>
+            <span class="relative mt-1.5 flex flex-col items-center">
+              <span class="size-2.5 rounded-full bg-tone ring-4 ring-tone/15" />
+              {i < recent.length - 1 && <span class="mt-2 h-12 w-px bg-line-strong" />}
+            </span>
+            <span class="min-w-0">
+              <span class="block text-sm leading-snug font-medium">{c.title.split(/[,(]/)[0]}</span>
+              <span class="mt-0.5 block text-xs text-muted">
+                {c.org} · <span class="font-mono">{c.hash}</span>
+              </span>
+            </span>
+          </li>
         ))}
-        <span class="cl">
-          <span class="text-[var(--c-teal)]">$</span>{' '}
-          <span class="caret ml-0.5 inline-block h-4 w-2 translate-y-0.5 bg-fg/70"></span>
-        </span>
-      </div>
+      </ol>
     </div>
   </div>
 </section>

@@ -38,7 +38,7 @@ src/
   content/projects/*.md    one file per project  (files starting with _ are ignored)
   content/posts/*.md       one file per post
   lib/gitlog.ts            git-log layout logic for the Journey section
-  components/              Hero, Nav, Section, SkillGroup, GitGraph, Explorer, TabBar, ...
+  components/              Hero, Nav, Section, SkillGroup, GitGraph, Contact, ...
   layouts/                 BaseLayout (SEO, JSON-LD, theme), ArticleLayout (Markdown pages)
   pages/                   index, 404, cv (→ /cv.pdf), projects/[slug], writing/[slug]
   scripts/main.ts          the only client JS: theme toggle, scroll reveal, email de-obfuscation

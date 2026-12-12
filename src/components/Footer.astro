@@ -1,21 +1,11 @@
 ---
 import { profile } from '@/data/profile';
 
-interface Props {
-  /** Left-align with the editor layout on large screens. */
-  editor?: boolean;
-}
-const { editor = false } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
 <footer class="border-t border-line">
-  <div
-    class:list={[
-      'mx-auto flex max-w-5xl flex-col gap-2 px-5 py-8 font-mono text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8',
-      editor && 'lg:mx-0 lg:max-w-6xl lg:px-14',
-    ]}
-  >
+  <div class="mx-auto flex max-w-5xl flex-col gap-2 px-5 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
     <p>
       © {year} {profile.name}
     </p>
