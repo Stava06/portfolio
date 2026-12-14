@@ -143,6 +143,18 @@
   }
 }
 
+/* Each section sits on a faint wash of its own tone, edge to edge (the box-shadow and clip-path
+   stretch the background past the centred column without widening the page). */
+.band {
+  --band: color-mix(in oklab, var(--tone) 5%, var(--bg));
+  background: var(--band);
+  box-shadow: 0 0 0 100vmax var(--band);
+  clip-path: inset(0 -100vmax);
+}
+.dark .band {
+  --band: color-mix(in oklab, var(--tone) 6%, var(--bg));
+}
+
 @layer components {
   /* Soft card: white, rounded, a warm shadow; on hover it drifts up and the shadow deepens. */
   .card {
