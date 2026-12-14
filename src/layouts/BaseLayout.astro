@@ -25,9 +25,26 @@ const jsonLd = {
   jobTitle: 'Software Engineer',
   description: profile.summary,
   url: site.href,
+  image: ogImage,
   sameAs: [profile.links.github, profile.links.linkedin],
-  knowsAbout: profile.skills.flatMap((s) => s.items).slice(0, 20),
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: profile.location.split(',')[0].trim(),
+    addressCountry: 'IL',
+  },
+  knowsAbout: profile.skills.flatMap((s) => s.items),
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Braude College of Engineering' },
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    credentialCategory: 'degree',
+    name: 'B.Sc. Software Engineering',
+    recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Braude College of Engineering' },
+  },
+  subjectOf: {
+    '@type': 'WebPage',
+    name: 'Plain-text profile',
+    url: new URL('/llms.txt', site).href,
+  },
 };
 ---
 
