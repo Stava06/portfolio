@@ -78,13 +78,13 @@ const used = Object.values(branches).filter((b) => commits.some((c) => c.branch.
               )}
               {c.highlights && c.highlights.length > 0 && (
                 <details class="group mt-2 max-w-2xl">
-                  <summary class="inline-flex cursor-pointer list-none items-center gap-1.5 font-mono text-xs text-muted hover:text-fg [&::-webkit-details-marker]:hidden">
+                  <summary class="inline-flex cursor-pointer list-none items-center gap-1.5 text-sm text-muted hover:text-fg [&::-webkit-details-marker]:hidden">
                     <Icon
                       name="chevron-down"
                       class="size-3.5 -rotate-90 transition-transform group-open:rotate-0"
                     />
-                    show diff
-                    <span class="text-[var(--c-teal)]">+{c.highlights.length}</span>
+                    <span class="group-open:hidden">show more</span>
+                    <span class="hidden group-open:inline">show less</span>
                   </summary>
                   <ul class="mt-2 overflow-hidden rounded-lg border border-line text-sm leading-relaxed">
                     {c.highlights.map((h) => (
