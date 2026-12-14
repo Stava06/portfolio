@@ -112,8 +112,13 @@ function compose(arrive, last, req) {
   lines.push(`💻 ${device(String(req.headers['user-agent'] ?? ''))}`);
   lines.push(`↪️ ${clean(arrive.ref, 60) || 'direct link (email, chat or typed)'}`);
   if (last) {
-    lines.push(`⏱ ${duration(last.secs)} on the site`);
     const seen = list(last.seen);
+    // Nobody reads three or more sections at under 3 seconds each: that is a tool scrolling the
+    // page or taking a full-page screenshot (hiring systems checking the links in a CV).
+    const secs = Math.max(0, Math.round(Number(last.secs) || 0));
+    if (seen.length >= 3 && secs < seen.length * 3)
+      lines.splice(1, 0, `🤖 probably automated (${seen.length} sections in ${duration(secs)})`);
+    lines.push(`⏱ ${duration(last.secs)} on the site`);
     if (seen.length) lines.push(`👀 read: ${seen.join(', ')}`);
     const opened = list(last.opened);
     if (opened.length) lines.push(`📂 opened: ${opened.join(', ')}`);
