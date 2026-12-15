@@ -582,3 +582,67 @@
     color: var(--accent-contrast);
   }
 }
+
+/* ---------- Print (also how the Portfolio PDF is made: npm run pdf) ---------- */
+@media print {
+  @page {
+    margin: 12mm 10mm;
+  }
+  html {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  /* The page is one long read on paper: no nav, no motion, nothing waiting to scroll in. */
+  body > header,
+  [data-print-hide] {
+    display: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal,
+  .commit .g-text,
+  .chips > li {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .g-line,
+  .g-dot {
+    transform: none !important;
+  }
+  /* Every journey entry prints with its details open. */
+  details > summary {
+    display: none;
+  }
+  details::details-content {
+    content-visibility: visible;
+    height: auto;
+  }
+  .card,
+  .commit {
+    break-inside: avoid;
+  }
+  /* Soft shadows turn into grey boxes in a PDF, so paper is flat: plain white, outlined cards. */
+  *,
+  .band {
+    box-shadow: none !important;
+  }
+  .band {
+    background: none;
+    clip-path: none;
+    padding-block: 1.75rem !important;
+  }
+  .band .mt-10 {
+    margin-top: 1.25rem;
+  }
+  #top {
+    padding-block: 1rem 0.5rem !important;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}

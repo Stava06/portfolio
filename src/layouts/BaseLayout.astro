@@ -85,6 +85,14 @@ const jsonLd = {
     >
       Skip to content
     </a>
+    <!-- On paper (the Portfolio PDF) only: a link back to the live site, tagged "PDF" so a visit
+         from the file shows up as such in the visit notes. -->
+    <p class="mx-auto hidden max-w-5xl px-5 pb-2 text-sm text-muted print:block sm:px-8">
+      Interactive version:{' '}
+      <a href={new URL('/PDF', site).href} class="text-accent underline underline-offset-4">
+        {site.host}
+      </a>
+    </p>
     <slot />
     <script>
       import '@/scripts/main.ts';

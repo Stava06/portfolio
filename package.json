@@ -15,7 +15,8 @@
     "format:check": "prettier --check .",
     "og": "node scripts/generate-og.ts",
     "astro": "astro",
-    "preview:headers": "node scripts/serve-with-headers.ts"
+    "preview:headers": "node scripts/serve-with-headers.ts",
+    "pdf": "bash scripts/make-pdf.sh"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
