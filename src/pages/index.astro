@@ -26,8 +26,8 @@ const certifications = profile.certifications;
 const sections = [
   { id: 'about', label: 'About', show: profile.about.length > 0 },
   { id: 'skills', label: 'Skills', show: profile.skills.length > 0 },
-  { id: 'journey', label: 'Journey', show: profile.timeline.length > 0 },
   { id: 'projects', label: 'Projects', show: projects.length > 0 },
+  { id: 'journey', label: 'Journey', show: profile.timeline.length > 0 },
   { id: 'writing', label: 'Writing', show: posts.length > 0 },
   { id: 'certifications', label: 'Certs', show: certifications.length > 0 },
   { id: 'contact', label: 'Contact', show: true },
@@ -62,12 +62,6 @@ const fmtDate = (d: Date) =>
       </Section>
     )}
 
-    {has('journey') && (
-      <Section id="journey" title="Journey">
-        <GitGraph items={profile.timeline} />
-      </Section>
-    )}
-
     {has('projects') && (
       <Section id="projects" title="Projects">
         <div class="stagger grid gap-4 sm:grid-cols-2">
@@ -75,6 +69,12 @@ const fmtDate = (d: Date) =>
             <ProjectCard project={p} />
           ))}
         </div>
+      </Section>
+    )}
+
+    {has('journey') && (
+      <Section id="journey" title="Journey">
+        <GitGraph items={profile.timeline} />
       </Section>
     )}
 
