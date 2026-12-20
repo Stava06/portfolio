@@ -114,7 +114,7 @@ const recent = buildGitLog(profile.timeline).slice(0, 4);
               )}
               <span class="commit-text min-w-0">
                 <span class="block text-sm leading-snug font-medium">
-                  {c.title.split(/[,(]/)[0]}
+                  {c.shortTitle ?? c.title.split(/[,(]/)[0]}
                 </span>
                 <span class="mt-0.5 block text-xs text-muted">
                   {c.org} · {formatRange(c)}

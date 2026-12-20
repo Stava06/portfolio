@@ -8,6 +8,8 @@ export type TimelineCategory = 'work' | 'military' | 'education' | 'volunteering
 
 export type TimelineItem = {
   title: string;
+  /** Shorter title for the hero's "Recent commits" card; defaults to the title up to its first comma. */
+  shortTitle?: string;
   org: string;
   location?: string;
   /** Years. Cards are placed on the timeline by their start year. */
@@ -107,6 +109,7 @@ export const profile: Profile = {
   timeline: [
     {
       title: 'Software Engineer, Backend & Integrations (CTO Office)',
+      shortTitle: 'Backend Software Engineer, CTO Office',
       org: 'Upwind Security',
       start: 2026,
       end: 2026,
