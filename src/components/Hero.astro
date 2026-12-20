@@ -22,9 +22,13 @@ const recent = buildGitLog(profile.timeline).slice(0, 4);
         <span aria-hidden="true" class="ping relative size-1.5 rounded-full bg-accent"></span>
         Open to
         <span class="sr-only">{` ${targetRoles.join(', ')} `}</span>
+        <!-- On paper every role is listed; on screen they are typed one at a time. -->
+        <span aria-hidden="true" class="hidden font-medium print:inline">
+          {targetRoles.join(', ')}
+        </span>
         <span
           aria-hidden="true"
-          class="typed font-medium"
+          class="typed font-medium print:hidden"
           data-rotate={JSON.stringify(targetRoles)}
         >
           {targetRoles[0]}
