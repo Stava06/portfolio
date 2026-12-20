@@ -1,5 +1,6 @@
 // Small progressive enhancements. The site works fully without JavaScript.
 import { initVisits } from './visits';
+import { initInteractive } from './interactive';
 
 function initThemeToggle() {
   const root = document.documentElement;
@@ -95,3 +96,4 @@ initReveal();
 initMobileMenu();
 initScrollSpy();
 initVisits();
+initInteractive();

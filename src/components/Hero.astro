@@ -2,25 +2,56 @@
 import Icon from './Icon.astro';
 import { profile } from '@/data/profile';
 import { buildGitLog, formatRange } from '@/lib/gitlog';
-const { name, headline, summary, location, links } = profile;
+const { name, headline, summary, location, links, targetRoles } = profile;
+// Letters of the name are separate spans so each can lift under the cursor (words stay together).
+const words = name.split(' ');
 
 // The four newest entries for the soft "recent commits" card (the full graph is in Journey).
 const recent = buildGitLog(profile.timeline).slice(0, 4);
 ---
 
-<section id="top" aria-labelledby="hero-name" class="relative pt-14 pb-14 sm:pt-24 sm:pb-20">
+<section
+  id="top"
+  aria-labelledby="hero-name"
+  data-spotlight
+  class="hero relative pt-14 pb-14 sm:pt-24 sm:pb-20"
+>
   <div class="grid items-center gap-14 lg:grid-cols-[1fr_22rem]">
     <div>
       <p class="rise rise-1 inline-flex items-center gap-2 rounded-full bg-accent-soft px-3.5 py-1.5 text-sm text-accent">
         <span aria-hidden="true" class="ping relative size-1.5 rounded-full bg-accent"></span>
-        Open to new roles
+        Open to
+        <span class="sr-only">{` ${targetRoles.join(', ')} `}</span>
+        <span
+          aria-hidden="true"
+          class="typed font-medium"
+          data-rotate={JSON.stringify(targetRoles)}
+        >
+          {targetRoles[0]}
+        </span>
+        roles
       </p>
 
-      <h1
-        id="hero-name"
-        class="rise rise-2 mt-7 text-[2.6rem] leading-[1.05] font-semibold sm:text-6xl"
-      >
-        {name}
+      <h1 id="hero-name" class="mt-7 font-semibold">
+        <span class="rise rise-2 block text-2xl font-medium text-muted sm:text-3xl">
+          <span aria-hidden="true" class="wave">
+            👋
+          </span>{' '}
+          Hey, I'm
+        </span>
+        <span class="name mt-1 block text-[2.9rem] leading-[1.05] sm:text-7xl">
+          <span class="sr-only">{name}</span>
+          {words.map((w, wi) => (
+            <>
+              {wi > 0 && ' '}
+              <span aria-hidden="true" class="inline-block whitespace-nowrap">
+                {[...w].map((ch) => (
+                  <span class="letter">{ch}</span>
+                ))}
+              </span>
+            </>
+          ))}
+        </span>
       </h1>
       <p class="rise rise-3 mt-4 text-xl text-fg/80 sm:text-2xl">{headline}</p>
       <p class="rise rise-4 mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
@@ -28,7 +59,7 @@ const recent = buildGitLog(profile.timeline).slice(0, 4);
       </p>
 
       <div class="rise rise-5 mt-10 flex flex-wrap items-center gap-3">
-        <a href={links.cv} download="Stav-Avraham-CV.pdf" class="btn btn-primary">
+        <a href={links.cv} download="Stav-Avraham-CV.pdf" class="btn btn-primary" data-magnetic>
           <Icon name="download" class="nudge-down size-4" />
           Download CV
         </a>
@@ -62,7 +93,7 @@ const recent = buildGitLog(profile.timeline).slice(0, 4);
       </p>
     </div>
 
-    <div aria-hidden="true" class="float hidden lg:block">
+    <div aria-hidden="true" class="float hidden lg:block" data-parallax>
       <div class="card rise rise-6 p-6">
         <p class="text-sm font-medium text-muted">Recent commits</p>
         <ol class="commits mt-5">

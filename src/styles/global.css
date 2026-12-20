@@ -646,3 +646,226 @@
     break-after: avoid;
   }
 }
+
+/* ---------- Interactive layer (src/scripts/interactive.ts) ---------- */
+
+/* Hero greeting: the hand waves on arrival and again when the heading is hovered. */
+.wave {
+  display: inline-block;
+  transform-origin: 70% 75%;
+}
+.name .letter {
+  display: inline-block;
+}
+/* The rotating role in the "Open to … roles" pill, with a blinking caret. */
+.typed::after {
+  content: '';
+  display: inline-block;
+  width: 1.5px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Reading progress along the bottom of the nav, in the five section tones. CSS only. */
+.scroll-progress {
+  display: none;
+}
+
+/* Cards: a soft light follows the cursor (position set by the script as --mx / --my). */
+.card {
+  isolation: isolate;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    22rem circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--tone, var(--accent)) 11%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.card:hover::before {
+  opacity: 1;
+}
+
+/* Hero: a wide glow drifts after the cursor behind the content. */
+.hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  translate: -50% 0;
+  pointer-events: none;
+  background: radial-gradient(
+    38rem circle at var(--hx, 30%) var(--hy, 40%),
+    color-mix(in srgb, var(--accent) 9%, transparent),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.hero.is-lit::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wave {
+    animation: wave 1.8s ease-in-out 0.9s backwards;
+  }
+  #hero-name:hover .wave {
+    animation: wave-again 1.2s ease-in-out;
+  }
+  @keyframes wave {
+    0%,
+    60%,
+    100% {
+      rotate: 0deg;
+    }
+    10%,
+    30% {
+      rotate: 16deg;
+    }
+    20%,
+    40% {
+      rotate: -8deg;
+    }
+    50% {
+      rotate: 10deg;
+    }
+  }
+  @keyframes wave-again {
+    0%,
+    100% {
+      rotate: 0deg;
+    }
+    15%,
+    45% {
+      rotate: 16deg;
+    }
+    30%,
+    60% {
+      rotate: -8deg;
+    }
+    75% {
+      rotate: 8deg;
+    }
+  }
+
+  /* The name arrives letter by letter, then each letter lifts as the cursor passes over it. */
+  .name .letter {
+    animation: letter-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(0.3s + var(--k, 0) * 0.045s + var(--w, 0) * 0.25s);
+    transition:
+      translate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+      color 0.4s ease;
+  }
+  .name .letter:hover {
+    translate: 0 -0.14em;
+    color: var(--accent);
+  }
+  .name > [aria-hidden] ~ [aria-hidden] .letter {
+    --w: 1;
+  }
+  .name .letter:nth-child(2) {
+    --k: 1;
+  }
+  .name .letter:nth-child(3) {
+    --k: 2;
+  }
+  .name .letter:nth-child(4) {
+    --k: 3;
+  }
+  .name .letter:nth-child(5) {
+    --k: 4;
+  }
+  .name .letter:nth-child(6) {
+    --k: 5;
+  }
+  .name .letter:nth-child(7) {
+    --k: 6;
+  }
+  .name .letter:nth-child(n + 8) {
+    --k: 7;
+  }
+  @keyframes letter-in {
+    from {
+      opacity: 0;
+      translate: 0 0.45em;
+      filter: blur(6px);
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      display: block;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        var(--c-blue),
+        var(--c-violet),
+        var(--c-teal),
+        var(--c-rose),
+        var(--c-amber)
+      );
+      transform-origin: left;
+      /* Longhands on purpose: the minifier would fold a shorthand plus animation-timeline into one
+         "animation" value, which browsers reject. */
+      animation-name: reading;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+    }
+    @keyframes reading {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+  }
+
+  /* Magnetic button and hero card parallax: offsets come from the script. */
+  [data-magnetic] {
+    translate: var(--tx, 0) var(--ty, 0);
+    transition:
+      translate 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.4s ease,
+      box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  [data-parallax] {
+    translate: var(--px, 0) var(--py, 0);
+    transition: translate 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@media print {
+  .scroll-progress,
+  .card::before,
+  .hero::before,
+  .typed::after {
+    display: none !important;
+  }
+}
