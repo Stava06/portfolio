@@ -4,19 +4,21 @@ import Icon from './Icon.astro';
 import { profile } from '@/data/profile';
 const { links } = profile;
 const row =
-  'group flex items-center gap-4 rounded-2xl px-4 py-3.5 transition-colors duration-500 hover:bg-surface-2';
+  'group flex min-h-16 items-center gap-4 rounded-xl px-4 py-3 transition-colors duration-200 hover:bg-surface-2';
 const icon =
-  'contact-icon flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent';
+  'flex size-10 shrink-0 items-center justify-center rounded-lg bg-surface-2 text-accent transition-colors duration-200 group-hover:bg-accent group-hover:text-accent-contrast';
 ---
 
-<div class="card grid gap-10 p-8 sm:p-10 lg:grid-cols-[1fr_1.1fr] lg:items-center">
-  <div>
-    <p class="text-2xl leading-snug font-semibold sm:text-3xl">
+<div class="grid items-start gap-x-6 gap-y-8 lg:grid-cols-12">
+  <div class="lg:col-span-5">
+    <p class="max-w-lg text-2xl leading-snug tracking-[-0.02em] sm:text-3xl">
       Open to Backend, AI, Security and Full Stack roles.
     </p>
-    <p class="mt-4 text-muted sm:text-lg">Email is the fastest way to reach me.</p>
+    <p class="mt-4 text-lg text-muted">
+      Email is the fastest way to reach me. I live in {profile.location}.
+    </p>
   </div>
-  <ul class="grid gap-1">
+  <ul class="card grid gap-1 p-2 lg:col-span-7 sm:p-3">
     <li>
       <EmailLink email={links.email} class={row}>
         <span class={icon}>
@@ -61,7 +63,7 @@ const icon =
         </span>
         <span>
           <span class="block text-sm text-muted">CV</span>
-          <span class="block font-medium">Download the PDF</span>
+          <span class="block font-medium">Download CV</span>
         </span>
       </a>
     </li>

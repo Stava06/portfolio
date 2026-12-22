@@ -20,13 +20,13 @@ const nav = [
 
 <BaseLayout title={`${title} · Stav Avraham`} description={description}>
   <Nav links={nav} />
-  <main id="main" class="mx-auto max-w-3xl px-5 py-12 sm:px-8 sm:py-20">
+  <main id="main" class="mx-auto max-w-3xl px-6 py-12 sm:py-20">
     <a href={backHref} class="inline-flex items-center gap-2 text-sm text-muted hover:text-fg">
       <Icon name="arrow-left" class="size-4" />
       {backLabel}
     </a>
     {eyebrow && <p class="mt-8 font-mono text-xs text-accent">{eyebrow}</p>}
-    <h1 class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
+    <h1 class="mt-2 text-3xl sm:text-4xl">{title}</h1>
     <p class="mt-3 text-lg text-muted">{description}</p>
     <slot name="meta" />
     <article class="prose-content mt-10">

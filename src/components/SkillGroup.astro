@@ -1,32 +1,22 @@
 ---
-import Icon, { type IconName } from './Icon.astro';
+import Logo from './Logo.astro';
 
 interface Props {
   group: string;
   items: string[];
+  class?: string;
 }
-const { group, items } = Astro.props;
-
-const styles: Record<string, { icon: IconName; tone: string }> = {
-  Backend: { icon: 'server', tone: 'blue' },
-  'AI / ML': { icon: 'sparkles', tone: 'violet' },
-  Security: { icon: 'shield', tone: 'rose' },
-  'Frontend / Full Stack': { icon: 'layout', tone: 'teal' },
-  'DevOps / Cloud': { icon: 'cloud', tone: 'amber' },
-};
-const style = styles[group] ?? { icon: 'server' as IconName, tone: 'blue' };
+const { group, items, class: className } = Astro.props;
 ---
 
-<div data-tone={style.tone} class="card reveal p-6">
-  <div class="flex items-center gap-3">
-    <span class="bob inline-flex size-10 items-center justify-center rounded-full bg-tone/12 text-tone">
-      <Icon name={style.icon} class="size-[18px]" />
-    </span>
-    <h3 class="text-base font-semibold">{group}</h3>
-  </div>
-  <ul class="chips mt-4 flex flex-wrap gap-1.5">
+<div class:list={['card p-6 sm:p-7', className]}>
+  <h3 class="text-xl">{group}</h3>
+  <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-3">
     {items.map((s) => (
-      <li class="rounded-full bg-surface-2 px-3 py-1 text-[0.82rem] text-fg/75">{s}</li>
+      <li class="flex min-h-7 items-center gap-2.5">
+        <Logo name={s} />
+        {s}
+      </li>
     ))}
   </ul>
 </div>

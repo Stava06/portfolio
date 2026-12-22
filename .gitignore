@@ -34,3 +34,6 @@ screenshots/
 
 # Portfolio PDF (npm run pdf)
 portfolio.pdf
+
+# Design checker scratch
+.taste-skill/

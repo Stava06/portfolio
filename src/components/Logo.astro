@@ -1,0 +1,36 @@
+---
+// A tool's real logo on a light tile (so dark marks read in both themes). Decorative: the name is
+// always written next to it. Files come from public/icons (sources in icons-credits.json).
+const files: Record<string, string> = {
+  Java: 'java',
+  TypeScript: 'typescript',
+  'TypeScript / Node.js': 'nodejs',
+  Python: 'python',
+  'Spring Boot': 'spring',
+  AWS: 'aws',
+  Terraform: 'terraform',
+  'GitHub Actions': 'github-actions',
+  React: 'react',
+  'HTML / CSS': 'html',
+  'Claude Code': 'claude-code',
+  Cursor: 'cursor',
+  'GitHub Copilot': 'github-copilot',
+  Git: 'git-icon',
+};
+interface Props {
+  name: string;
+}
+const file = files[Astro.props.name];
+---
+
+{file && (
+  <span class="flex size-7 shrink-0 items-center justify-center rounded-md border border-line bg-white p-1">
+    <img
+      src={`/icons/${file}.svg`}
+      alt=""
+      width="20"
+      height="20"
+      class="size-full object-contain"
+    />
+  </span>
+)}

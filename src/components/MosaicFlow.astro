@@ -1,0 +1,57 @@
+---
+// MOSAIC as it works: a model in OPL (these sentences are from the repo's demo2.opl) goes through
+// the three agent roles and comes out as a runnable project.
+const opl = [
+  'Coffee Machine consists of Water Tank, Grinder, Heater, Brewing Unit…',
+  'Water Tank can be empty or full.',
+  'Coffee Selection yields Coffee Type.',
+  'User is the agent of Coffee Preparation.',
+  'Water Refill changes Water Tank from empty to full.',
+];
+const roles = [
+  { name: 'Supervisor', does: 'Loads the model, hands off the work and retries on failure' },
+  { name: 'Generator', does: 'Maps the logic and writes the frontend and the backend' },
+  { name: 'Critic', does: 'Scores model coverage, syntax and whether the code runs' },
+];
+const panel = 'rounded-2xl bg-surface-2 p-5 sm:p-6';
+---
+
+<div class="flow grid items-center lg:grid-cols-[1fr_3rem_1fr_3rem_1fr]">
+  <div class={`${panel} self-stretch`}>
+    <h4 class="font-medium">System model</h4>
+    <ol class="mt-4 grid gap-3 font-mono text-sm leading-relaxed">
+      {opl.map((l) => (
+        <li>{l}</li>
+      ))}
+    </ol>
+  </div>
+  <div aria-hidden="true" class="wire wire-y lg:hidden"></div>
+  <div aria-hidden="true" class="wire wire-x hidden lg:block"></div>
+  <ol class="grid self-stretch lg:content-between">
+    {roles.map((r, i) => (
+      <>
+        {i > 0 && <li aria-hidden="true" class="wire wire-y h-4! lg:h-auto! lg:min-h-3" />}
+        <li class="rounded-2xl border border-line-strong p-4 sm:px-5">
+          <h4 class="font-medium text-accent">{r.name}</h4>
+          <p class="mt-1 text-sm leading-relaxed">{r.does}</p>
+        </li>
+      </>
+    ))}
+  </ol>
+  <div aria-hidden="true" class="wire wire-y wire-3 lg:hidden"></div>
+  <div aria-hidden="true" class="wire wire-x wire-3 hidden lg:block"></div>
+  <div class={`${panel} flex flex-col self-stretch`}>
+    <h4 class="font-medium">Runnable application</h4>
+    <ul class="mt-4 grid flex-1 gap-3">
+      <li class="flex items-center gap-3 rounded-xl bg-surface p-3">
+        <img src="/icons/react.svg" alt="" width="28" height="28" class="size-7 object-contain" />
+        <span>React frontend</span>
+      </li>
+      <li class="flex items-center gap-3 rounded-xl bg-surface p-3">
+        <img src="/icons/python.svg" alt="" width="28" height="28" class="size-7 object-contain" />
+        <span>Flask backend</span>
+      </li>
+    </ul>
+    <p class="mt-4 text-sm leading-relaxed">Downloads as a zip, next to the Critic's scores.</p>
+  </div>
+</div>

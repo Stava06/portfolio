@@ -1,6 +1,6 @@
-// Interactive touches: a typed role in the hero pill, and cursor-driven light, a magnetic button
-// and a parallax card. Positions go through CSS custom properties (CSSOM, so the CSP stays strict).
-// Nothing here runs for people who ask for reduced motion; cursor effects need a real mouse.
+// Interactive touches: the hero's commit window, a typed role in the hero pill, cursor-driven light
+// and a magnetic button. Positions go through CSS custom properties (CSSOM, so the CSP stays strict).
+// Only the commit window runs for people who ask for reduced motion; cursor effects need a mouse.
 
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mouse = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -45,7 +45,7 @@ function initPointerEffects() {
   let frame = 0;
   let last: PointerEvent | null = null;
   const hero = document.querySelector<HTMLElement>('[data-spotlight]');
-  const card = document.querySelector<HTMLElement>('[data-parallax]');
+  const lit = document.querySelector<HTMLElement>('.hero-frame');
   const magnets = [...document.querySelectorAll<HTMLElement>('[data-magnetic]')];
 
   const update = () => {
@@ -60,27 +60,12 @@ function initPointerEffects() {
       target.style.setProperty('--my', `${e.clientY - r.top}px`);
     }
 
-    if (hero) {
-      const r = hero.getBoundingClientRect();
-      const inside = e.clientY >= r.top && e.clientY <= r.bottom;
-      hero.classList.toggle('is-lit', inside);
-      if (inside) {
-        hero.style.setProperty(
-          '--hx',
-          `${e.clientX - r.left + (window.innerWidth - r.width) / 2}px`,
-        );
-        hero.style.setProperty('--hy', `${e.clientY - r.top}px`);
-        if (card) {
-          // Drift gently against the cursor, at most ~10px.
-          const dx = (e.clientX / window.innerWidth - 0.5) * -20;
-          const dy = ((e.clientY - r.top) / r.height - 0.5) * -14;
-          card.style.setProperty('--px', `${dx.toFixed(1)}px`);
-          card.style.setProperty('--py', `${dy.toFixed(1)}px`);
-        }
-      } else if (card) {
-        card.style.setProperty('--px', '0px');
-        card.style.setProperty('--py', '0px');
-      }
+    if (hero && lit) {
+      const h = hero.getBoundingClientRect();
+      const r = lit.getBoundingClientRect();
+      hero.classList.toggle('is-lit', e.clientY >= h.top && e.clientY <= h.bottom);
+      lit.style.setProperty('--hx', `${e.clientX - r.left}px`);
+      lit.style.setProperty('--hy', `${e.clientY - r.top}px`);
     }
 
     for (const m of magnets) {
@@ -112,7 +97,42 @@ function initPointerEffects() {
   });
 }
 
+// Hero window: pick a commit to see its diff (click, or arrow keys as in any tab list).
+function initCommitWindow() {
+  const win = document.querySelector<HTMLElement>('[data-commits]');
+  if (!win) return;
+  const tabs = [...win.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  const show = (i: number, focus = false) => {
+    tabs.forEach((t, k) => {
+      t.setAttribute('aria-selected', String(k === i));
+      t.tabIndex = k === i ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls') ?? '');
+      panel?.classList.toggle('invisible', k !== i);
+      // Restart the line-by-line entrance for the commit just opened.
+      if (k === i) {
+        panel?.querySelectorAll('.line').forEach((l) => {
+          l.getAnimations().forEach((a) => {
+            a.cancel();
+            a.play();
+          });
+        });
+      }
+    });
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(i));
+    t.addEventListener('keydown', (e) => {
+      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      show((i + step + tabs.length) % tabs.length, true);
+    });
+  });
+}
+
 export function initInteractive() {
+  initCommitWindow();
   initTypedRoles();
   initPointerEffects();
 }

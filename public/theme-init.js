@@ -9,7 +9,7 @@
   } catch {
     /* storage blocked */
   }
-  // Light is the default look; dark only when the visitor picked it with the toggle.
-  var theme = stored === 'dark' ? 'dark' : 'light';
+  // Dark is the default look; light only when the visitor picked it with the toggle.
+  var theme = stored === 'light' ? 'light' : 'dark';
   d.classList.toggle('dark', theme === 'dark');
 })();

@@ -34,8 +34,9 @@ function initEmailLinks() {
   });
 }
 
-function initReveal() {
-  const items = document.querySelectorAll<HTMLElement>('.reveal');
+// Journey: branch lines draw as each commit comes into view.
+function initGraph() {
+  const items = document.querySelectorAll<HTMLElement>('.commit');
   if (!('IntersectionObserver' in window)) {
     items.forEach((el) => el.classList.add('is-visible'));
     return;
@@ -66,12 +67,10 @@ function initMobileMenu() {
 // Mark the nav link of the section currently in view.
 function initScrollSpy() {
   const links = new Map<string, HTMLAnchorElement[]>();
-  document
-    .querySelectorAll<HTMLAnchorElement>('a.nav-link[href^="/#"], a.file-link[href^="/#"]')
-    .forEach((a) => {
-      const id = a.hash.slice(1);
-      links.set(id, [...(links.get(id) ?? []), a]);
-    });
+  document.querySelectorAll<HTMLAnchorElement>('a.nav-link[href^="/#"]').forEach((a) => {
+    const id = a.hash.slice(1);
+    links.set(id, [...(links.get(id) ?? []), a]);
+  });
   if (!links.size || !('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver(
     (entries) => {
@@ -92,7 +91,7 @@ function initScrollSpy() {
 
 initThemeToggle();
 initEmailLinks();
-initReveal();
+initGraph();
 initMobileMenu();
 initScrollSpy();
 initVisits();

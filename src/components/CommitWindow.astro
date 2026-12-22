@@ -1,0 +1,72 @@
+---
+// The hero's window: a git client open on the four newest entries of the Journey. Picking a commit
+// on the left shows its diff on the right (tabs; see initCommitWindow in interactive.ts).
+import { profile } from '@/data/profile';
+import { buildGitLog, formatRange } from '@/lib/gitlog';
+
+const recent = buildGitLog(profile.timeline)
+  .filter((c) => !c.confidential)
+  .slice(0, 4)
+  .map((c) => ({
+    ...c,
+    name: c.shortTitle ?? c.title.split(/[,(]/)[0].trim(),
+    lines: (c.highlights ?? [c.description ?? '']).slice(0, 3),
+  }));
+---
+
+<div class="window mx-auto w-full max-w-4xl text-left" data-commits>
+  <p class="border-b border-line px-5 py-3 text-sm font-medium">Recent commits</p>
+  <div class="grid sm:grid-cols-[17rem_1fr]">
+    <div
+      role="tablist"
+      aria-label="Recent commits"
+      aria-orientation="vertical"
+      class="hidden content-start gap-1 border-r border-line p-2 sm:grid print:hidden"
+    >
+      {recent.map((c, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`commit-tab-${i}`}
+          aria-controls={`commit-${i}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+          data-tone={c.branch.tone}
+          class="flex cursor-pointer gap-3 rounded-lg px-3 py-2.5 text-left"
+        >
+          <span aria-hidden="true" class="mt-1.5 size-2 shrink-0 rounded-full bg-tone" />
+          <span class="min-w-0">
+            <span class="block text-sm leading-snug font-medium">{c.name}</span>
+            <span class="mt-0.5 block text-[0.8125rem] text-muted">{c.org}</span>
+          </span>
+        </button>
+      ))}
+    </div>
+    <div class="grid">
+      {recent.map((c, i) => (
+        <div
+          role="tabpanel"
+          id={`commit-${i}`}
+          aria-labelledby={`commit-tab-${i}`}
+          data-tone={c.branch.tone}
+          class:list={['col-start-1 row-start-1 p-5 sm:p-6', i > 0 && 'invisible']}
+        >
+          <p class="font-medium">{c.name}</p>
+          <p class="mt-0.5 text-sm text-muted">
+            {c.org}, {formatRange(c)}
+          </p>
+          <ul class="mt-4 grid gap-2.5 text-sm leading-relaxed">
+            {c.lines.map((l, n) => (
+              <li class:list={['line flex gap-3', n > 0 && 'max-sm:hidden']}>
+                <span aria-hidden="true" class="font-mono text-tone">
+                  +
+                </span>
+                <span>{l}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>

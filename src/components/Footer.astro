@@ -1,33 +1,44 @@
 ---
+import Letters from './Letters.astro';
 import { profile } from '@/data/profile';
+
+interface Props {
+  /** The name set across the page above the legal row (homepage). */
+  big?: boolean;
+}
+const { big = false } = Astro.props;
 
 const year = new Date().getFullYear();
 const counted = Boolean(import.meta.env.PUBLIC_TRACKER_URL);
 ---
 
-<footer class="border-t border-line">
-  <div class="mx-auto flex max-w-5xl flex-col gap-2 px-5 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
-    <div>
+<footer class="overflow-clip">
+  <div class="wrap">
+    {big && (
+      <div class="big-name-box print:hidden">
+        <p aria-hidden="true" class="big-name">
+          <Letters text={profile.name} />
+        </p>
+      </div>
+    )}
+    <div class="flex flex-col gap-x-8 gap-y-2 py-8 text-sm text-muted sm:flex-row sm:justify-between">
       <p>
         © {year} {profile.name}
       </p>
       {counted && (
-        <p class="mt-1 text-xs">
-          Visits are counted anonymously: no cookies, no IP addresses kept. Do Not Track is
-          respected.
-        </p>
+        <p>Visits are counted anonymously, without cookies. Do Not Track is respected.</p>
       )}
+      <p>
+        Logos are trademarks of their owners.{' '}
+        <a
+          href={profile.links.sourceRepo}
+          rel="noopener noreferrer"
+          target="_blank"
+          class="link text-fg"
+        >
+          View the source<span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      </p>
     </div>
-    <p>
-      Built with Astro ·
-      <a
-        href={profile.links.sourceRepo}
-        rel="noopener noreferrer"
-        target="_blank"
-        class="underline decoration-line-strong underline-offset-4 hover:text-fg"
-      >
-        Source<span class="sr-only"> (opens in a new tab)</span>
-      </a>
-    </p>
   </div>
 </footer>

@@ -6,7 +6,7 @@ export const branches: Record<
   { name: string; type: string; tone: string; lane: number }
 > = {
   work: { name: 'main', type: 'feat', tone: 'blue', lane: 0 },
-  education: { name: 'education', type: 'edu', tone: 'violet', lane: 1 },
+  education: { name: 'education', type: 'edu', tone: 'steel', lane: 1 },
   military: { name: 'service', type: 'service', tone: 'teal', lane: 2 },
   volunteering: { name: 'community', type: 'community', tone: 'rose', lane: 3 },
   sports: { name: 'sports', type: 'sport', tone: 'amber', lane: 4 },
