@@ -348,18 +348,6 @@
   width: 100%;
 }
 
-/* ---------- The name across the foot of the page ---------- */
-.big-name-box {
-  container-type: inline-size;
-}
-.big-name {
-  margin-left: -0.05em;
-  font-size: 16.7cqw;
-  line-height: 1.05;
-  letter-spacing: -0.045em;
-  white-space: nowrap;
-}
-
 /* Theme switch: colours cross-fade for a moment (main.ts adds .theme-fade for 700ms). */
 .theme-fade,
 .theme-fade *,
@@ -624,91 +612,42 @@
         transform: scaleX(0);
       }
     }
-    /* The big name: scattered letters fly into line as it rises through the screen. */
-    .big-name-box {
-      view-timeline: --name block;
-    }
-    .big-name .letter {
-      animation-name: assemble;
-      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-      animation-fill-mode: both;
-      animation-timeline: --name;
-      animation-range: entry 0% entry 100%;
-    }
-    @keyframes assemble {
-      from {
-        transform: translate(var(--sx, 0), var(--sy, 60%)) rotate(var(--sr, 0deg));
-      }
-    }
   }
 }
 
 /* Letter positions (classes instead of inline styles, for the CSP). */
 .letter-1 {
   --i: 0;
-  --sx: 28%;
-  --sy: 77%;
-  --sr: -23deg;
 }
 .letter-2 {
   --i: 1;
-  --sx: -12%;
-  --sy: 27%;
-  --sr: -12deg;
 }
 .letter-3 {
   --i: 2;
-  --sx: 39%;
-  --sy: 62%;
-  --sr: 19deg;
 }
 .letter-4 {
   --i: 3;
-  --sx: -5%;
-  --sy: 74%;
-  --sr: -16deg;
 }
 .letter-5 {
   --i: 4;
-  --sx: 17%;
-  --sy: 76%;
-  --sr: -21deg;
 }
 .letter-6 {
   --i: 5;
-  --sx: 23%;
-  --sy: 59%;
-  --sr: -14deg;
 }
 .letter-7 {
   --i: 6;
-  --sx: 27%;
-  --sy: 60%;
-  --sr: 27deg;
 }
 .letter-8 {
   --i: 7;
-  --sx: 42%;
-  --sy: 30%;
-  --sr: 18deg;
 }
 .letter-9 {
   --i: 8;
-  --sx: -34%;
-  --sy: 48%;
-  --sr: 16deg;
 }
 .letter-10 {
   --i: 9;
-  --sx: 11%;
-  --sy: 69%;
-  --sr: -14deg;
 }
 .letter-11 {
   --i: 10;
-  --sx: 44%;
-  --sy: 65%;
-  --sr: 11deg;
 }
 
 /* ---------- Print (also how the Portfolio PDF is made: npm run pdf) ---------- */

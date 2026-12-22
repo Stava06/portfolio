@@ -1,26 +1,12 @@
 ---
-import Letters from './Letters.astro';
 import { profile } from '@/data/profile';
-
-interface Props {
-  /** The name set across the page above the legal row (homepage). */
-  big?: boolean;
-}
-const { big = false } = Astro.props;
 
 const year = new Date().getFullYear();
 const counted = Boolean(import.meta.env.PUBLIC_TRACKER_URL);
 ---
 
-<footer class="overflow-clip">
+<footer class="border-t border-line">
   <div class="wrap">
-    {big && (
-      <div class="big-name-box print:hidden">
-        <p aria-hidden="true" class="big-name">
-          <Letters text={profile.name} />
-        </p>
-      </div>
-    )}
     <div class="flex flex-col gap-x-8 gap-y-2 py-8 text-sm text-muted sm:flex-row sm:justify-between">
       <p>
         © {year} {profile.name}
