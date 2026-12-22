@@ -26,8 +26,8 @@ const certifications = profile.certifications;
 // Sections that have no content are not rendered at all (and drop out of the nav).
 const sections = [
   { id: 'about', label: 'About', show: profile.about.length > 0 },
-  { id: 'skills', label: 'Skills', show: profile.skills.length > 0 },
   { id: 'projects', label: 'Projects', show: projects.length > 0 },
+  { id: 'skills', label: 'Skills', show: profile.skills.length > 0 },
   { id: 'journey', label: 'Journey', show: profile.timeline.length > 0 },
   { id: 'writing', label: 'Writing', show: posts.length > 0 },
   { id: 'certifications', label: 'Certs', show: certifications.length > 0 },
@@ -58,6 +58,16 @@ const fmtDate = (d: Date) =>
       </Section>
     )}
 
+    {has('projects') && (
+      <Section id="projects" title="Projects">
+        <div class="grid gap-6 sm:grid-cols-2">
+          {projects.map((p) => (
+            <ProjectCard project={p} />
+          ))}
+        </div>
+      </Section>
+    )}
+
     {has('skills') && (
       <Section id="skills" title="Skills">
         <div class="grid gap-4 sm:gap-6 lg:grid-cols-3">
@@ -67,16 +77,6 @@ const fmtDate = (d: Date) =>
               items={g.items}
               class={g.group === 'Security' ? 'lg:row-span-2' : undefined}
             />
-          ))}
-        </div>
-      </Section>
-    )}
-
-    {has('projects') && (
-      <Section id="projects" title="Projects">
-        <div class="grid gap-6 sm:grid-cols-2">
-          {projects.map((p) => (
-            <ProjectCard project={p} />
           ))}
         </div>
       </Section>
