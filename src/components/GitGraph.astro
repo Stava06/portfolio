@@ -12,7 +12,7 @@ const used = Object.values(branches).filter((b) => commits.some((c) => c.branch.
 ---
 
 <div class="grid gap-6 lg:grid-cols-12">
-  <div class="text-muted lg:col-span-5">
+  <div class="text-muted lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
     <p class="max-w-sm">Told as a git history: one branch per part of life, newest first.</p>
     <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-2 lg:grid" aria-label="Branches">
       {used.map((b) => (
