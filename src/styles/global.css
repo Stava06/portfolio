@@ -5,50 +5,50 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Slate blue with one sky-blue accent; the light version is a cool grey. Dark is the default
+ * Soft slate with one dusty-blue accent; the light version is a soft off-white. Dark is the default
  * (public/theme-init.js); print always uses the light tokens. Text pairs meet WCAG AA.
  */
 :root {
-  --bg: #f4f6f9;
+  --bg: #f7f7f6;
   --surface: #ffffff;
-  --surface-2: #e8ecf2;
-  --border: #dbe1ea;
-  --border-strong: #b9c3d1;
-  --fg: #0a0d14;
-  --muted: #4d535f;
-  --accent: #0a62a3;
+  --surface-2: #edeff1;
+  --border: #e2e5e9;
+  --border-strong: #c5cbd3;
+  --fg: #2a2f38;
+  --muted: #5b626e;
+  --accent: #3f6583;
   --accent-contrast: #ffffff;
-  --frame-1: #9fd2f8;
-  --frame-2: #cfe6f8;
-  --frame-3: #e3ebf3;
+  --frame-1: #c3d6e4;
+  --frame-2: #dde7ee;
+  --frame-3: #eaeef1;
   /* Branch colours in the git graph. */
-  --c-blue: #0a62a3;
-  --c-steel: #50627a;
-  --c-teal: #0c6b56;
-  --c-rose: #a8385c;
-  --c-amber: #85560d;
+  --c-blue: #3f6583;
+  --c-steel: #5d6878;
+  --c-teal: #3d6e5f;
+  --c-rose: #93505f;
+  --c-amber: #7d6032;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: light;
 }
 
 .dark {
-  --bg: #1b2333;
-  --surface: #243044;
-  --surface-2: #303e56;
-  --border: #38475f;
-  --border-strong: #566884;
-  --fg: #f1f4f9;
-  --muted: #b9c3d3;
-  --accent: #7ccaff;
-  --accent-contrast: #0f1726;
-  --frame-1: #4aa8ea;
-  --frame-2: #2b628f;
-  --frame-3: #22344e;
-  --c-blue: #7ccaff;
-  --c-steel: #bccadd;
-  --c-teal: #84dfc1;
-  --c-rose: #f9b0c3;
-  --c-amber: #f2cd8c;
+  --bg: #23272f;
+  --surface: #2b3039;
+  --surface-2: #363c47;
+  --border: #3b424e;
+  --border-strong: #565f6e;
+  --fg: #e6e8ec;
+  --muted: #b4bac5;
+  --accent: #a9c5dd;
+  --accent-contrast: #1f252e;
+  --frame-1: #5f7d96;
+  --frame-2: #40515f;
+  --frame-3: #2e353f;
+  --c-blue: #a9c5dd;
+  --c-steel: #bcc3ce;
+  --c-teal: #a8cfc0;
+  --c-rose: #e0b4bf;
+  --c-amber: #dcc79f;
   color-scheme: dark;
 }
 
@@ -719,18 +719,18 @@
   .dark {
     --bg: #ffffff;
     --surface: #ffffff;
-    --surface-2: #eef1f5;
-    --border: #dbe1ea;
-    --border-strong: #b9c3d1;
-    --fg: #0a0d14;
-    --muted: #4d535f;
-    --accent: #0a62a3;
+    --surface-2: #edeff1;
+    --border: #e2e5e9;
+    --border-strong: #c5cbd3;
+    --fg: #2a2f38;
+    --muted: #5b626e;
+    --accent: #3f6583;
     --accent-contrast: #ffffff;
-    --c-blue: #0a62a3;
-    --c-steel: #50627a;
-    --c-teal: #0c6b56;
-    --c-rose: #a8385c;
-    --c-amber: #85560d;
+    --c-blue: #3f6583;
+    --c-steel: #5d6878;
+    --c-teal: #3d6e5f;
+    --c-rose: #93505f;
+    --c-amber: #7d6032;
     color-scheme: light;
   }
   html {
