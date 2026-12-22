@@ -5,7 +5,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Night blue with one sky-blue accent; the light version is a cool grey. Dark is the default
+ * Slate blue with one sky-blue accent; the light version is a cool grey. Dark is the default
  * (public/theme-init.js); print always uses the light tokens. Text pairs meet WCAG AA.
  */
 :root {
@@ -32,23 +32,23 @@
 }
 
 .dark {
-  --bg: #0a0d14;
-  --surface: #131824;
-  --surface-2: #1d2434;
-  --border: #242c3b;
-  --border-strong: #3d485c;
-  --fg: #e9edf3;
-  --muted: #a0a9b8;
-  --accent: #5ab9fc;
-  --accent-contrast: #0a0d14;
-  --frame-1: #2f8fd6;
-  --frame-2: #16466f;
-  --frame-3: #101a2a;
-  --c-blue: #5ab9fc;
-  --c-steel: #a9b8cc;
-  --c-teal: #6fd3b3;
-  --c-rose: #f5a0b6;
-  --c-amber: #ecc27a;
+  --bg: #1b2333;
+  --surface: #243044;
+  --surface-2: #303e56;
+  --border: #38475f;
+  --border-strong: #566884;
+  --fg: #f1f4f9;
+  --muted: #b9c3d3;
+  --accent: #7ccaff;
+  --accent-contrast: #0f1726;
+  --frame-1: #4aa8ea;
+  --frame-2: #2b628f;
+  --frame-3: #22344e;
+  --c-blue: #7ccaff;
+  --c-steel: #bccadd;
+  --c-teal: #84dfc1;
+  --c-rose: #f9b0c3;
+  --c-amber: #f2cd8c;
   color-scheme: dark;
 }
 
